@@ -1,5 +1,10 @@
 /* Shared Manz glass tokens; no global component overrides. */
 :root { --manz-glass-surface: rgb(255 255 255 / 3%); --manz-glass-blur: blur(5px) saturate(110%); --manz-glass-border: rgb(255 255 255 / 25%); }
+
+/* Keep account authentication intact while temporarily hiding its header entry point. */
+body .section-header .header__icon--account,
+body .section-header .menu-drawer__account { display: none !important; }
+
 @media(max-width:749px) {
  body.manz-hero-v2-active .section-header .header { position: relative; }
  body.manz-hero-v2-active .section-header .header__icons,

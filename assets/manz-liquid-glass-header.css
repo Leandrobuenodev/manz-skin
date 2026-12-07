@@ -1,0 +1,58 @@
+/* Shared Liquid Glass capsule surface for the tracking page and Home hero. */
+body.manz-tracking-page .section-header,
+body.manz-home-glass-header:has(.manz-hero-v2-shell) .section-header,
+body.manz-home-glass-header:has(.manz-hero-v2-shell) .section-header.shopify-section-header-sticky {
+  position: absolute !important;
+  z-index: 20;
+  top: 18px !important;
+  right: auto !important;
+  left: 50% !important;
+  width: calc(100% - 5vw);
+  max-width: 1520px;
+  margin: 0;
+  transform: translateX(-50%) !important;
+  transition: none !important;
+}
+
+body.manz-tracking-page .section-header .header-wrapper,
+body.manz-home-glass-header:has(.manz-hero-v2-shell) .section-header .header-wrapper {
+  --color-foreground: 255, 255, 255;
+  border: 0;
+  border-radius: 16px;
+  background: rgb(237 230 207 / 48%);
+  color: rgba(255, 255, 255, 0.94);
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(18px) saturate(115%);
+  backdrop-filter: blur(18px) saturate(115%);
+}
+
+body.manz-tracking-page .section-header .header,
+body.manz-home-glass-header:has(.manz-hero-v2-shell) .section-header .header {
+  min-height: 53px;
+  height: 53px;
+}
+
+body.manz-home-glass-header:has(.manz-hero-v2-shell) .section-header .header__heading-link,
+body.manz-home-glass-header:has(.manz-hero-v2-shell) .section-header .header__icon,
+body.manz-home-glass-header:has(.manz-hero-v2-shell) .section-header .manz-hero-nav__link {
+  color: rgba(255, 255, 255, 0.94);
+}
+
+@media (max-width: 900px) {
+  body.manz-tracking-page .section-header,
+  body.manz-home-glass-header:has(.manz-hero-v2-shell) .section-header {
+    top: max(12px, env(safe-area-inset-top, 0px)) !important;
+    width: calc(100% - 32px);
+  }
+
+  body.manz-tracking-page .section-header .header-wrapper,
+  body.manz-home-glass-header:has(.manz-hero-v2-shell) .section-header .header-wrapper {
+    border-radius: 12px;
+  }
+
+  body.manz-tracking-page .section-header .header,
+  body.manz-home-glass-header:has(.manz-hero-v2-shell) .section-header .header {
+    min-height: 42px;
+    height: 42px;
+  }
+}

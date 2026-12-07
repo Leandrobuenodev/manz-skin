@@ -316,12 +316,17 @@
     {%- if request.page_type == 'page' and template.suffix == 'rastreamento' -%}
       {{ 'manz-order-tracking.css' | asset_url | stylesheet_tag }}
     {%- endif -%}
+    {%- if request.page_type == 'index' -%}
+      {{ 'manz-liquid-glass-header.css' | asset_url | stylesheet_tag }}
+    {%- elsif request.page_type == 'page' and template.suffix == 'rastreamento' -%}
+      {{ 'manz-liquid-glass-header.css' | asset_url | stylesheet_tag }}
+    {%- endif -%}
     {%- if request.page_type == 'cart' -%}
       {{ 'manz-cart.css' | asset_url | stylesheet_tag }}
     {%- endif -%}
   </head>
 
-  <body class="gradient{% if request.page_type == 'cart' %} manz-cart-page manz-catalog-page manz-hero-page manz-hero-v2-active{% endif %}{% if manz_catalog_page %} manz-catalog-page manz-hero-page manz-hero-v2-active{% endif %}{% if request.page_type == 'page' and template.suffix == 'quem-somos' %} manz-about-page{% endif %}{% if request.page_type == 'page' and template.suffix == 'rastreamento' %} manz-tracking-page{% endif %}{% if request.page_type == 'index' and content_for_layout contains 'data-manz-hero' %} manz-hero-page{% endif %}{% if request.page_type == 'index' and content_for_layout contains 'data-manz-hero-v2' %} manz-hero-v2-active{% endif %}{% if manz_soaps_page %} manz-soaps-page{% endif %}{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
+  <body class="gradient{% if request.page_type == 'cart' %} manz-cart-page manz-catalog-page manz-hero-page manz-hero-v2-active{% endif %}{% if manz_catalog_page %} manz-catalog-page manz-hero-page manz-hero-v2-active{% endif %}{% if request.page_type == 'page' and template.suffix == 'quem-somos' %} manz-about-page{% endif %}{% if request.page_type == 'page' and template.suffix == 'rastreamento' %} manz-tracking-page{% endif %}{% if request.page_type == 'index' and content_for_layout contains 'data-manz-hero' %} manz-hero-page{% endif %}{% if request.page_type == 'index' and content_for_layout contains 'data-manz-hero-v2' %} manz-hero-v2-active manz-home-glass-header{% endif %}{% if manz_soaps_page %} manz-soaps-page{% endif %}{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
       {{ 'accessibility.skip_to_text' | t }}
     </a>

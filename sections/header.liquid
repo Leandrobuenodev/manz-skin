@@ -164,6 +164,11 @@
       assign manz_about_internal_header = true
     endif
 
+    assign manz_tracking_header = false
+    if request.page_type == 'page' and template.suffix == 'rastreamento'
+      assign manz_tracking_header = true
+    endif
+
     assign manz_custom_internal_header = false
     assign manz_internal_header_variant = ''
     assign manz_internal_header_back_label = ''
@@ -239,10 +244,12 @@
     {%- endif -%}
     {%- if request.page_type == 'index' -%}
       {% render 'manz-hero-navigation' %}
+    {%- elsif manz_tracking_header -%}
+      {% render 'manz-hero-navigation' %}
     {%- endif -%}
     {%- liquid
       if section.settings.menu != blank and manz_custom_internal_header == false
-        render 'header-drawer'
+        render 'header-drawer', tracking_navigation: manz_tracking_header
       endif
 
       if manz_custom_internal_header == false
@@ -284,7 +291,7 @@
     {%- endif -%}
 
     {%- liquid
-      if section.settings.menu != blank and manz_custom_internal_header == false and request.page_type != 'index'
+      if section.settings.menu != blank and manz_custom_internal_header == false and request.page_type != 'index' and manz_tracking_header == false
         if section.settings.menu_type_desktop == 'dropdown'
           render 'header-dropdown-menu'
         elsif section.settings.menu_type_desktop != 'drawer'

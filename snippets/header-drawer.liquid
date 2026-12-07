@@ -27,8 +27,10 @@
                 <li class="manz-hero-drawer-links">{% render 'manz-catalog-navigation', mobile: true %}</li>
               {%- elsif request.page_type == 'index' -%}
                 <li class="manz-hero-drawer-links">{% render 'manz-hero-navigation', mobile: true %}</li>
+              {%- elsif tracking_navigation -%}
+                <li class="manz-hero-drawer-links">{% render 'manz-hero-navigation', mobile: true %}</li>
               {%- endif -%}
-              {%- unless request.page_type == 'index' -%}
+              {%- unless request.page_type == 'index' or tracking_navigation -%}
               {%- for link in section.settings.menu.links -%}
                 <li>
                   {%- if link.links != blank -%}
