@@ -53,6 +53,16 @@
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h17m-5-5 5 5-5 5" /></svg>
         </a>
       {%- endif -%}
+      {%- if section.settings.dispatch_note != blank or section.settings.contact_note != blank -%}
+        <div class="manz-order-tracking__notes">
+          {%- if section.settings.dispatch_note != blank -%}
+            <div class="manz-order-tracking__note">{{ section.settings.dispatch_note }}</div>
+          {%- endif -%}
+          {%- if section.settings.contact_note != blank -%}
+            <div class="manz-order-tracking__note manz-order-tracking__note--contact">{{ section.settings.contact_note }}</div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
     </div>
   </div>
 
@@ -86,9 +96,11 @@
     { "type": "text", "id": "image_alt", "label": "Texto alternativo da imagem", "default": "Modelo Manz Skin apresentando produtos em meio à vegetação" },
     { "type": "header", "content": "Título e chamada" },
     { "type": "richtext", "id": "heading", "label": "Título", "default": "<p>Rastreamento<br>de <em>pedidos</em></p>" },
-    { "type": "richtext", "id": "intro", "label": "Descrição", "default": "<p>Acompanhe o status do seu pedido, da postagem até a entrega.</p>" },
+    { "type": "richtext", "id": "intro", "label": "Descrição", "default": "<p>Acompanhe seu pedido Manz Skin com facilidade. Acesse o Melhor Rastreio, insira seu código de rastreamento e obtenha atualizações sobre a entrega.</p>" },
     { "type": "text", "id": "button_label", "label": "Texto do botão", "default": "Acompanhar pedido" },
     { "type": "url", "id": "button_url", "label": "Link do botão", "default": "https://melhorrastreio.com.br/" },
+    { "type": "richtext", "id": "dispatch_note", "label": "Prazo de postagem", "default": "<p>Realizamos postagens de segunda a sexta-feira, em até 1 dia útil após a confirmação do pagamento.</p>" },
+    { "type": "richtext", "id": "contact_note", "label": "Texto de contato", "default": "<p>Precisa de ajuda? Entre em contato por <a href=\"mailto:manzskinn@gmail.com\">e-mail</a> ou <a href=\"https://wa.me/5511942503000?text=Ol%C3%A1+Manz%2C+tudo+bem%3F+Poderiam+me+ajudar%3F\">WhatsApp</a>.</p>" },
     { "type": "header", "content": "Painel inferior" },
     { "type": "text", "id": "first_heading", "label": "Título da primeira informação", "default": "Com o seu código de rastreio" },
     { "type": "richtext", "id": "first_copy", "label": "Texto da primeira informação", "default": "<p>Tenha em mãos o código de rastreamento do seu pedido.</p>" },
