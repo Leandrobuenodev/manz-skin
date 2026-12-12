@@ -490,13 +490,14 @@ class HeaderDrawer extends MenuDrawer {
   connectedCallback() {
     this.menuDrawer = this.menuDrawer || this.querySelector('.menu-drawer');
     this.addEventListener('click', this.onManzMenuLinkClick);
-    if (this.isManzHeroMobile()) {
+    if (this.usesManzDrawer()) {
       this.menuDrawer?.setAttribute('aria-hidden', String(!this.mainDetailsToggle?.open));
     }
   }
 
-  isManzHeroMobile() {
-    return document.body.classList.contains('manz-hero-v2-active') && window.matchMedia('(max-width: 749px)').matches;
+  usesManzDrawer() {
+    return Boolean(this.closest('.manz-global-header')) ||
+      (document.body.classList.contains('manz-hero-v2-active') && window.matchMedia('(max-width: 749px)').matches);
   }
 
   openMenuDrawer(summaryElement) {
@@ -514,18 +515,18 @@ class HeaderDrawer extends MenuDrawer {
     });
 
     summaryElement.setAttribute('aria-expanded', true);
-    if (this.isManzHeroMobile()) this.menuDrawer?.setAttribute('aria-hidden', 'false');
+    if (this.usesManzDrawer()) this.menuDrawer?.setAttribute('aria-hidden', 'false');
     window.addEventListener('resize', this.onResize);
     trapFocus(this.mainDetailsToggle, summaryElement);
     document.body.classList.add(`overflow-hidden-${this.dataset.breakpoint}`);
-    if (this.isManzHeroMobile()) {
+    if (this.usesManzDrawer()) {
       document.addEventListener('click', this.onManzBackdropClick);
     }
   }
 
   closeMenuDrawer(event, elementToFocus) {
     if (!elementToFocus) return;
-    if (this.isManzHeroMobile()) {
+    if (this.usesManzDrawer()) {
       this.menuDrawer?.setAttribute('aria-hidden', 'true');
       elementToFocus.setAttribute('aria-expanded', 'false');
     }
@@ -536,18 +537,22 @@ class HeaderDrawer extends MenuDrawer {
   }
 
   onManzBackdropClick(event) {
-    if (!this.mainDetailsToggle?.open || !this.isManzHeroMobile()) return;
+    if (!this.mainDetailsToggle?.open || !this.usesManzDrawer()) return;
     if (this.contains(event.target)) return;
     this.closeMenuDrawer(event, this.mainDetailsToggle.querySelector('summary'));
   }
 
   onManzMenuLinkClick = (event) => {
-    if (!this.isManzHeroMobile() || !this.mainDetailsToggle?.open) return;
+    if (!this.usesManzDrawer() || !this.mainDetailsToggle?.open) return;
     if (!event.target.closest?.('.manz-hero-nav--mobile a')) return;
     this.closeMenuDrawer(event, this.mainDetailsToggle.querySelector('summary'));
   };
 
-  onResize = () => {
+  onResize = (event) => {
+    if (this.closest('.manz-global-header') && !this.getClientRects().length) {
+      this.closeMenuDrawer(event, this.mainDetailsToggle.querySelector('summary'));
+      return;
+    }
     this.header &&
       document.documentElement.style.setProperty(
         '--header-bottom-position',
@@ -1097,6 +1102,7 @@ class VariantSelects extends HTMLElement {
     if (this.currentVariant && this.currentVariant.available) {
       pickUpAvailability.fetchAvailability(this.currentVariant.id);
     } else {
+      delete pickUpAvailability.dataset.variantId;
       pickUpAvailability.removeAttribute('available');
       pickUpAvailability.innerHTML = '';
     }
@@ -1118,10 +1124,13 @@ class VariantSelects extends HTMLElement {
       `${this.dataset.url}?variant=${requestedVariantId}&section_id=${this.dataset.originalSection ? this.dataset.originalSection : this.dataset.section
       }`
     )
-      .then((response) => response.text())
+      .then((response) => {
+        if (!response.ok) throw new Error('Product section request failed');
+        return response.text();
+      })
       .then((responseText) => {
         // prevent unnecessary ui changes from abandoned selections
-        if (this.currentVariant.id !== requestedVariantId) return;
+        if (this.currentVariant?.id !== requestedVariantId) return;
 
         const html = new DOMParser().parseFromString(responseText, 'text/html');
         const destination = document.getElementById(`price-${this.dataset.section}`);
@@ -1172,7 +1181,7 @@ class VariantSelects extends HTMLElement {
 
         if (price) price.classList.remove('hidden');
 
-        if (inventoryDestination)
+        if (inventoryDestination && inventorySource)
           inventoryDestination.classList.toggle('hidden', inventorySource.innerText === '');
 
         const addButtonUpdated = html.getElementById(`ProductSubmitButton-${sectionId}`);
@@ -1188,6 +1197,10 @@ class VariantSelects extends HTMLElement {
             variant: this.currentVariant,
           },
         });
+      })
+      .catch(() => {
+        if (this.currentVariant?.id !== requestedVariantId) return;
+        this.closest('section')?.querySelector('product-form')?.handleErrorMessage(window.cartStrings.error);
       });
   }
 

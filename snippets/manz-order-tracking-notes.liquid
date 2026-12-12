@@ -1,0 +1,22 @@
+{%- assign support_email = theme_settings.manz_contact_email | default: 'manzskinn@gmail.com' -%}
+{%- assign support_whatsapp = theme_settings.manz_contact_whatsapp | default: '5511942503000' | remove: '+' | remove: ' ' | remove: '-' | remove: '(' | remove: ')' -%}
+{%- if theme_settings.manz_contact_whatsapp_message != blank -%}
+  {%- capture support_whatsapp_url -%}https://wa.me/{{ support_whatsapp }}?text={{ theme_settings.manz_contact_whatsapp_message | url_encode }}{%- endcapture -%}
+{%- elsif theme_settings.manz_contact_whatsapp != blank -%}
+  {%- capture support_whatsapp_url -%}https://wa.me/{{ support_whatsapp }}{%- endcapture -%}
+{%- else -%}
+  {%- assign support_whatsapp_url = 'https://wa.me/5511942503000?text=Ol%C3%A1+Manz%2C+tudo+bem%3F+Poderiam+me+ajudar%3F' -%}
+{%- endif -%}
+{%- if settings.dispatch_note != blank or settings.contact_note != blank -%}
+  <div class="manz-order-tracking__notes manz-order-tracking__notes--{{ variant }}">
+    {%- if settings.dispatch_note != blank -%}
+      <div class="manz-order-tracking__note">{{ settings.dispatch_note }}</div>
+    {%- endif -%}
+    {%- if settings.contact_note != blank -%}
+      {%- capture email_href -%}mailto:{{ support_email | escape }}{%- endcapture -%}
+      {%- assign contact_note = settings.contact_note | replace: 'mailto:manzskinn@gmail.com', email_href -%}
+      {%- assign contact_note = contact_note | replace: 'https://wa.me/5511942503000?text=Ol%C3%A1+Manz%2C+tudo+bem%3F+Poderiam+me+ajudar%3F', support_whatsapp_url -%}
+      <div class="manz-order-tracking__note manz-order-tracking__note--contact">{{ contact_note }}</div>
+    {%- endif -%}
+  </div>
+{%- endif -%}

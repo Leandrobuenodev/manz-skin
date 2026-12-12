@@ -12,7 +12,7 @@
   - show_availability: {Boolean} Show the current Shopify availability. Default: false
   - card_image: {Object} Optional catalog-only image override; does not change product media.
   - catalog_asset: {String} Optional approved editorial asset selected in the collection section.
-  - show_catalog_link: {Boolean} Show a product link instead of Quick Add in the editorial catalog.
+  - show_catalog_link: {Boolean} Show a product link instead of Quick Add.
   - show_rating: {Boolean} Show the product rating. Default: false
   - extend_height: {Boolean} Card height extends to available container space. Default: true (optional)
   - lazy_load: {Boolean} Image should be lazy loaded. Default: true (optional)
@@ -32,6 +32,11 @@
 {%- if card_product and card_product != empty -%}
   {%- liquid
     assign card_media = card_image | default: card_product.featured_media
+    if card_media.media_type != blank and card_media.media_type != 'image'
+      assign card_media = card_media.preview_image
+    endif
+    assign card_media = card_media | default: card_product.featured_image
+    assign catalog_asset = catalog_asset | default: ''
     assign catalog_asset_width = 1086
     assign catalog_asset_height = 1448
     if catalog_asset contains '.png'
@@ -73,9 +78,7 @@
         <div class="card__media{% if image_shape and image_shape != 'default' %} shape--{{ image_shape }} color-{{ settings.card_color_scheme }} gradient{% endif %}">
           <div class="media media--transparent media--hover-effect">
             {% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
-            {%- if catalog_photo_pending -%}
-              <div class="manz-catalog-photo-pending" role="img" aria-label="Fotografia de {{ card_product.title | escape }} em atualização">Fotografia em atualização</div>
-            {%- elsif catalog_asset != blank -%}
+            {%- if catalog_asset != blank -%}
               <img src="{{ catalog_asset | asset_url }}" alt="{{ card_product.title | escape }}" width="{{ catalog_asset_width }}" height="{{ catalog_asset_height }}" loading="lazy" class="motion-reduce manz-catalog-editorial-image">
             {%- elsif card_media -%}
               <img
@@ -120,7 +123,11 @@
                 >
               {%- endif -%}
             {%- else -%}
-              {{ 'product-apparel-2' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- if catalog_photo_pending -%}
+                <div class="manz-catalog-photo-pending" role="img" aria-label="Fotografia de {{ card_product.title | escape }} em atualização">Fotografia em atualização</div>
+              {%- else -%}
+                {{ 'product-apparel-2' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
             {%- endif -%}
             {% comment %}theme-check-enable ImgLazyLoading{% endcomment %}
           </div>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR" class="js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produto | Manz Skin</title>
+  <link rel="preload" href="../../assets/manz-bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/manz-jost-light-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/component-search.css">
+  <link rel="stylesheet" href="../../assets/component-menu-drawer.css">
+  <link rel="stylesheet" href="../../assets/manz-mobile-header.css">
+  <link rel="stylesheet" href="../../assets/manz-soaps-collection.css">
+  <link rel="stylesheet" href="product-preview.css">
+  <script src="../../assets/global.js" defer></script>
+  <script src="../../assets/details-modal.js" defer></script>
+  <script src="../navigation.js" defer></script>
+  <script src="product-preview.js" defer></script>
+</head>
+<body class="manz-product-preview manz-soaps-page">
+  <a class="manz-product-preview__skip" href="#MainContent">Pular para o conteúdo</a>
+  <!-- MANZ_SHARED_HEADER -->
+  <section class="manz-product-preview__hero manz-soaps__banner" aria-label="Sabonetes artesanais Manz Skin">
+    <img class="manz-soaps__banner-image" src="../../assets/manz-soaps-banner-dsc01903-1600.jpg" srcset="../../assets/manz-soaps-banner-dsc01903-1600.jpg 1600w, ../../assets/manz-soaps-banner-dsc01903-2600.jpg 2600w, ../../assets/manz-soaps-banner-dsc01903-3200.jpg 3200w" sizes="100vw" width="5000" height="3333" alt="Sabonetes artesanais sobre pedras escuras" fetchpriority="high" decoding="async">
+    <div class="manz-soaps__banner-shade" aria-hidden="true"></div>
+  </section>
+  <main id="MainContent" class="manz-product-preview__main">
+    <nav class="manz-product-preview__breadcrumbs" aria-label="Você está em">
+      <a href="/" data-local-route="home">Início</a><span aria-hidden="true">/</span><a href="/todos-os-produtos/" data-local-route="all-products">Todos os produtos</a><span aria-hidden="true">/</span><span id="ManzBreadcrumbProduct">Produto</span>
+    </nav>
+    <section class="manz-product-preview__layout" aria-live="polite" aria-busy="true">
+      <div class="manz-product-preview__gallery">
+        <div class="manz-product-preview__thumbs" id="ManzProductThumbs" aria-label="Imagens do produto"></div>
+        <div class="manz-product-preview__media"><img id="ManzProductImage" alt="" fetchpriority="high"></div>
+      </div>
+      <div class="manz-product-preview__copy">
+        <p class="manz-product-preview__eyebrow">MANZSKIN <span>·</span> CUIDADO NATURAL</p>
+        <h1 id="ManzProductTitle">Carregando produto…</h1>
+        <p class="manz-product-preview__price" id="ManzProductPrice"></p>
+        <fieldset class="manz-product-preview__variants" id="ManzProductVariants" hidden><legend>Selecione uma variação</legend></fieldset>
+        <div class="manz-product-preview__quantity"><span>Quantidade</span><div><button type="button" data-quantity="minus" aria-label="Diminuir quantidade">−</button><output id="ManzProductQuantity">1</output><button type="button" data-quantity="plus" aria-label="Aumentar quantidade">+</button></div></div>
+        <button class="manz-product-preview__add" id="ManzAddToCart" type="button" disabled>Adicionar ao carrinho <span aria-hidden="true">↗</span></button>
+        <a class="manz-product-preview__cart-link" href="/cart/" data-local-route="cart">Ir para o carrinho <span aria-hidden="true">→</span></a>
+        <p class="manz-product-preview__feedback" id="ManzProductFeedback" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

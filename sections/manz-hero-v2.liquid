@@ -5,6 +5,10 @@
 {%- liquid
   assign desktop_slides = section.blocks | where: 'type', 'slide'
   assign mobile_slides = section.blocks | where: 'type', 'mobile_slide'
+  assign desktop_hidden_media = blank
+  if mobile_slides.size > 0
+    assign desktop_hidden_media = '(max-width: 749px)'
+  endif
   assign desktop_viewport_id = 'ManzHeroCarouselDesktop-' | append: section.id
   assign mobile_viewport_id = 'ManzHeroCarouselMobile-' | append: section.id
 -%}
@@ -19,38 +23,39 @@
 >
   <div class="manz-hero-v2" aria-labelledby="ManzHeroV2Title-{{ section.id }}">
     <div class="manz-hero-v2__background" aria-hidden="true">
-      {%- if section.settings.background_image != blank -%}
-        {{ section.settings.background_image | image_url: width: 2880 | image_tag:
-          class: 'manz-hero-v2__background-image',
-          widths: '960, 1440, 1920, 2400, 2880',
-          sizes: '100vw',
-          loading: 'eager',
-          fetchpriority: 'high',
-          alt: ''
-        }}
-      {%- elsif section.settings.show_fallback_background -%}
+      {%- if section.settings.background_image != blank or section.settings.show_fallback_background -%}
         <picture class="manz-hero-v2__background-picture">
-          <source srcset="{{ 'manz-home-hero-background.webp' | asset_url }}" type="image/webp">
-          <img
-            class="manz-hero-v2__background-image"
-            src="{{ 'manz-home-hero-background.png' | asset_url }}"
-            width="1672"
-            height="941"
-            alt=""
-            loading="eager"
-            fetchpriority="high"
-          >
+          <source media="(max-width: 749px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+          {%- if section.settings.background_image != blank -%}
+            {{ section.settings.background_image | image_url: width: 2880 | image_tag:
+              class: 'manz-hero-v2__background-image',
+              widths: '960, 1440, 1920, 2400, 2880',
+              sizes: '100vw',
+              loading: 'eager',
+              alt: ''
+            }}
+          {%- else -%}
+            <source srcset="{{ 'manz-home-hero-background.webp' | asset_url }}" type="image/webp">
+            <img
+              class="manz-hero-v2__background-image"
+              src="{{ 'manz-home-hero-background.png' | asset_url }}"
+              width="1672"
+              height="941"
+              alt=""
+              loading="eager"
+            >
+          {%- endif -%}
         </picture>
       {%- endif -%}
     </div>
 
     <div class="manz-hero-v2__panel" id="ManzHeroCarouselRoot-{{ section.id }}" {% if mobile_slides.size > 0 %}data-manz-has-mobile-view{% endif %}>
       <div class="manz-hero-v2__view manz-hero-v2__view--desktop" data-manz-carousel-view="desktop">
-        {% render 'manz-hero-carousel', hero_section: section, slides: desktop_slides, view_mode: 'desktop', viewport_id: desktop_viewport_id, version: 'v2', sizes: '(min-width: 750px) 94vw, 100vw', legacy_image: section.settings.portrait_image, legacy_mobile_image: section.settings.mobile_portrait_image, legacy_alt: section.settings.portrait_alt %}
+        {% render 'manz-hero-carousel', hero_section: section, slides: desktop_slides, view_mode: 'desktop', hidden_media: desktop_hidden_media, viewport_id: desktop_viewport_id, version: 'v2', sizes: '(min-width: 750px) 94vw, 100vw', legacy_image: section.settings.portrait_image, legacy_mobile_image: section.settings.mobile_portrait_image, legacy_alt: section.settings.portrait_alt %}
       </div>
       {%- if mobile_slides.size > 0 -%}
         <div class="manz-hero-v2__view manz-hero-v2__view--mobile" data-manz-carousel-view="mobile">
-          {% render 'manz-hero-carousel', hero_section: section, slides: mobile_slides, view_mode: 'mobile', viewport_id: mobile_viewport_id, version: 'v2', sizes: '100vw' %}
+          {% render 'manz-hero-carousel', hero_section: section, slides: mobile_slides, view_mode: 'mobile', hidden_media: '(min-width: 750px)', viewport_id: mobile_viewport_id, version: 'v2', sizes: '100vw' %}
         </div>
       {%- endif -%}
       {%- if section.blocks.size > 1 -%}

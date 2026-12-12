@@ -1,6 +1,6 @@
 <section
   id="MainProduct-{{ section.id }}"
-  class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}"
+  class="gradient color-{{ section.settings.color_scheme }}{% if section.settings.manz_editorial %} manz-product{% endif %}"
   data-section="{{ section.id }}"
 >
   {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
@@ -9,13 +9,27 @@
   {{ 'component-slider.css' | asset_url | stylesheet_tag }}
   {{ 'component-rating.css' | asset_url | stylesheet_tag }}
   {{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
+  {%- if section.settings.manz_editorial -%}
+    {{ 'manz-product.css' | asset_url | stylesheet_tag }}
+    <div class="manz-product__banner quick-add-hidden" aria-hidden="true">
+      {%- if section.settings.manz_banner != blank -%}
+        {{ section.settings.manz_banner | image_url: width: 3200 | image_tag: widths: '750, 1600, 2600, 3200', sizes: '100vw', alt: '', fetchpriority: 'high' }}
+      {%- else -%}
+        <img
+          src="{{ 'manz-soaps-banner-dsc01903-1600.jpg' | asset_url }}"
+          srcset="{{ 'manz-soaps-banner-dsc01903-1600.jpg' | asset_url }} 1600w, {{ 'manz-soaps-banner-dsc01903-2600.jpg' | asset_url }} 2600w, {{ 'manz-soaps-banner-dsc01903-3200.jpg' | asset_url }} 3200w"
+          sizes="100vw" width="1600" height="1066" alt="" fetchpriority="high"
+        >
+      {%- endif -%}
+    </div>
+  {%- endif -%}
   {%- if product.quantity_price_breaks_configured? -%}
     {{ 'component-volume-pricing.css' | asset_url | stylesheet_tag }}
   {%- endif -%}
 
   {%- style -%}
     .section-{{ section.id }}-padding {
-      padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+      padding-top: {% if section.settings.manz_editorial %}{{ section.settings.padding_top | times: 0.56 | round }}{% else %}{{ section.settings.padding_top | times: 0.75 | round }}{% endif %}px;
       padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
     }
 
@@ -61,7 +75,7 @@
   {%- endif -%}
 
   {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
-  <div class="page-width">
+  <div class="page-width section-{{ section.id }}-padding">
     <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
     <div class="grid__item product__media-wrapper{% if section.settings.media_position == 'right' %} medium-hide large-up-hide{% endif %}">
       {% render 'product-media-gallery', variant_images: variant_images %}
@@ -172,7 +186,8 @@
                 {%- endif -%}
               </p>
             {%- when 'description' -%}
-              {%- if product.description != blank -%}
+              {%- assign description_text = product.description | strip_html | replace: '&nbsp;', '' | strip -%}
+              {%- if description_text != blank or product.description contains '<img' or product.description contains '<iframe' or product.description contains '<video' -%}
                 <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
                   {{ product.description }}
                 </div>
@@ -189,6 +204,9 @@
             {%- when 'custom_liquid' -%}
               {{ block.settings.custom_liquid }}
             {%- when 'collapsible_tab' -%}
+              {%- capture accordion_content -%}{{ block.settings.content }}{{ block.settings.page.content }}{%- endcapture -%}
+              {%- assign accordion_text = accordion_content | strip_html | replace: '&nbsp;', '' | strip -%}
+              {%- if accordion_text != blank or accordion_content contains '<img' or accordion_content contains '<iframe' or accordion_content contains '<video' -%}
               <div class="product__accordion accordion quick-add-hidden" {{ block.shopify_attributes }}>
                 <details id="Details-{{ block.id }}-{{ section.id }}">
                   <summary>
@@ -201,11 +219,11 @@
                     {% render 'icon-caret' %}
                   </summary>
                   <div class="accordion__content rte" id="ProductAccordion-{{ block.id }}-{{ section.id }}">
-                    {{ block.settings.content }}
-                    {{ block.settings.page.content }}
+                    {{ accordion_content }}
                   </div>
                 </details>
               </div>
+              {%- endif -%}
             {%- when 'quantity_selector' -%}
               <div
                 id="Quantity-Form-{{ section.id }}"
@@ -411,6 +429,9 @@
               {% render 'product-variant-picker', product: product, block: block, product_form_id: product_form_id %}
             {%- when 'buy_buttons' -%}
               {%- render 'buy-buttons', block: block, product: product, product_form_id: product_form_id, section_id: section.id, show_pickup_availability: true -%}
+              {%- if section.settings.manz_editorial -%}
+                <a class="manz-product__cart-link quick-add-hidden" href="{{ routes.cart_url }}">Ir para o carrinho <span aria-hidden="true">→</span></a>
+              {%- endif -%}
             {%- when 'rating' -%}
               {%- if product.metafields.reviews.rating.value != blank -%}
                 {% liquid
@@ -650,13 +671,13 @@
               "sku": {{ variant.sku | json }},
             {%- endif -%}
             {%- if variant.barcode.size == 12 -%}
-              "gtin12": {{ variant.barcode }},
+              "gtin12": {{ variant.barcode | json }},
             {%- endif -%}
             {%- if variant.barcode.size == 13 -%}
-              "gtin13": {{ variant.barcode }},
+              "gtin13": {{ variant.barcode | json }},
             {%- endif -%}
             {%- if variant.barcode.size == 14 -%}
-              "gtin14": {{ variant.barcode }},
+              "gtin14": {{ variant.barcode | json }},
             {%- endif -%}
             "availability" : "http://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
             "price" : {{ variant.price | divided_by: 100.00 | json }},
@@ -2002,6 +2023,17 @@
     }
   ],
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "manz_editorial",
+      "label": "Composição editorial Manz Skin",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "manz_banner",
+      "label": "Banner editorial"
+    },
     {
       "type": "checkbox",
       "id": "enable_sticky_info",

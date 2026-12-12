@@ -52,19 +52,22 @@ if (!customElements.get('product-info')) {
         if (data.cartQuantity >= data.min) min = Math.min(min, data.step);
 
         this.input.min = min;
-        this.input.max = max;
+        if (max === null) this.input.removeAttribute('max');
+        else this.input.max = max;
         this.input.value = min;
         publish(PUB_SUB_EVENTS.quantityUpdate, undefined);
       }
 
       fetchQuantityRules() {
         if (!this.currentVariant || !this.currentVariant.value) return;
+        const variantId = this.currentVariant.value;
         this.querySelector('.quantity__rules-cart .loading__spinner').classList.remove('hidden');
-        fetch(`${this.dataset.url}?variant=${this.currentVariant.value}&section_id=${this.dataset.section}`)
+        fetch(`${this.dataset.url}?variant=${variantId}&section_id=${this.dataset.section}`)
           .then((response) => {
             return response.text();
           })
           .then((responseText) => {
+            if (this.currentVariant.value !== variantId) return;
             const html = new DOMParser().parseFromString(responseText, 'text/html');
             this.updateQuantityRules(this.dataset.section, html);
             this.setQuantityBoundries();
@@ -79,6 +82,7 @@ if (!customElements.get('product-info')) {
 
       updateQuantityRules(sectionId, html) {
         const quantityFormUpdated = html.getElementById(`Quantity-Form-${sectionId}`);
+        if (!quantityFormUpdated) return;
         const selectors = ['.quantity__input', '.quantity__rules', '.quantity__label'];
         for (let selector of selectors) {
           const current = this.quantityForm.querySelector(selector);
@@ -89,6 +93,7 @@ if (!customElements.get('product-info')) {
             for (let attribute of attributes) {
               const valueUpdated = updated.getAttribute(attribute);
               if (valueUpdated !== null) current.setAttribute(attribute, valueUpdated);
+              else current.removeAttribute(attribute);
             }
           } else {
             current.innerHTML = updated.innerHTML;

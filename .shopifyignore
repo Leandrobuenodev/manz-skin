@@ -1,0 +1,18 @@
+# Local tooling and generated preview files are not theme assets.
+/.git/**
+/.gitignore
+/AGENTS.md
+/package.json
+/package-lock.json
+/node_modules/**
+/scripts/**
+/tests/**
+/local-preview/**
+/preview-dist/**
+/docs/**
+/audit-results/**
+/exports/**
+/test-results*/**
+/playwright-report/**
+# Shopify serves policies through its own route and layout content.
+templates/policy.json

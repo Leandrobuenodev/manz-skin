@@ -1,0 +1,78 @@
+<div class="section-header shopify-section-header-sticky shopify-section-group-header-group">
+      <div class="header-wrapper">
+        <header class="header header--top-center header--mobile-center page-width header--has-menu manz-global-header">
+          <nav class="manz-hero-nav" aria-label="Navega&ccedil;&atilde;o principal">
+            <a class="manz-hero-nav__link" href="/" data-local-route="home" {{MANZ_HOME_CURRENT}}>In&#237;cio</a>
+            <a class="manz-hero-nav__link" href="/sabonetes/" data-local-route="soaps" {{MANZ_SOAPS_CURRENT}}>Sabonetes</a>
+            <a class="manz-hero-nav__link" href="/todos-os-produtos/" data-local-route="all-products" {{MANZ_PRODUCTS_CURRENT}}>Todos os produtos</a>
+            <a class="manz-hero-nav__link" href="/pages/rastreamento-de-pedidos/" data-local-route="tracking" {{MANZ_TRACKING_CURRENT}}>Rastreamento de pedidos</a>
+          </nav>
+
+          <header-drawer data-breakpoint="tablet">
+            <details id="Details-menu-drawer-container" class="menu-drawer-container">
+              <summary class="header__icon header__icon--menu header__icon--summary link focus-inset" aria-label="Menu" aria-controls="menu-drawer" aria-expanded="false">
+                <span>
+                  <svg class="icon icon-hamburger" viewBox="0 0 18 16" fill="none" aria-hidden="true"><path d="M1 .5a.5.5 0 100 1h15.71a.5.5 0 000-1H1zM.5 8a.5.5 0 01.5-.5h15.71a.5.5 0 010 1H1A.5.5 0 01.5 8zm0 7a.5.5 0 01.5-.5h15.71a.5.5 0 010 1H1a.5.5 0 01-.5-.5z" fill="currentColor"/></svg>
+                  <svg class="icon icon-close" viewBox="0 0 18 17" fill="none" aria-hidden="true"><path d="M1 1l16 15M17 1 1 16" stroke="currentColor" stroke-width="1"/></svg>
+                </span>
+              </summary>
+              <div id="menu-drawer" class="menu-drawer motion-reduce">
+                <div class="menu-drawer__inner-container">
+                  <div class="menu-drawer__navigation-container">
+                    <nav class="menu-drawer__navigation" aria-label="Menu mobile">
+                      <ul class="menu-drawer__menu has-submenu list-menu" role="list">
+                        <li class="manz-hero-drawer-links">
+                          <nav class="manz-hero-nav manz-hero-nav--mobile" aria-label="Navega&ccedil;&atilde;o mobile">
+                            <a class="manz-hero-nav__link" href="/" data-local-route="home" {{MANZ_HOME_CURRENT}}>In&#237;cio</a>
+                            <a class="manz-hero-nav__link" href="/sabonetes/" data-local-route="soaps" {{MANZ_SOAPS_CURRENT}}>Sabonetes</a>
+                            <a class="manz-hero-nav__link" href="/todos-os-produtos/" data-local-route="all-products" {{MANZ_PRODUCTS_CURRENT}}>Todos os produtos</a>
+                            <a class="manz-hero-nav__link" href="/pages/rastreamento-de-pedidos/" data-local-route="tracking" {{MANZ_TRACKING_CURRENT}}>Rastreamento de pedidos</a>
+                          </nav>
+                        </li>
+                      </ul>
+                    </nav>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </header-drawer>
+
+          <div class="header__heading">
+            <a class="header__heading-link link link--text focus-inset" href="/" data-local-route="home" aria-label="Manz Skin, início"><span class="manz-hero-wordmark">manzskin</span></a>
+          </div>
+
+          <div class="header__icons">
+            <details-modal class="header__search">
+              <details>
+                <summary class="header__icon header__icon--search header__icon--summary link focus-inset modal__toggle" aria-haspopup="dialog" aria-label="Buscar">
+                  <span>
+                    <svg class="modal__toggle-open icon icon-search" viewBox="0 0 18 19" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.03 11.68A5.784 5.784 0 112.85 3.5a5.784 5.784 0 018.18 8.18zm.26 1.12a6.78 6.78 0 11.72-.7l5.4 5.4a.5.5 0 11-.71.7l-5.41-5.4z" fill="currentColor"/></svg>
+                    <svg class="modal__toggle-close icon icon-close" viewBox="0 0 18 19" fill="none" aria-hidden="true"><path d="m3 3 12 12M15 3 3 15" stroke="currentColor" stroke-width="1.5"/></svg>
+                  </span>
+                </summary>
+                <div class="search-modal modal__content gradient" role="dialog" aria-modal="true" aria-label="Buscar produtos">
+                  <div class="modal-overlay"></div>
+                  <div class="search-modal__content search-modal__content-bottom" tabindex="-1">
+                    <form action="/todos-os-produtos/" method="get" role="search" class="search search-modal__form">
+                      <div class="field">
+                        <input class="search__input field__input" id="ManzLocalSearch" type="search" name="q" placeholder="Buscar produtos..." aria-label="Buscar produtos" autocorrect="off" autocomplete="off" autocapitalize="off" spellcheck="false">
+                        <label class="field__label visually-hidden" for="ManzLocalSearch">Buscar produtos</label>
+                      </div>
+                    </form>
+                    <button type="button" class="search-modal__close-button modal__close-button link link--text focus-inset" aria-label="Fechar busca">
+                      <svg class="icon icon-close" viewBox="0 0 18 19" fill="none" aria-hidden="true"><path d="m3 3 12 12M15 3 3 15" stroke="currentColor" stroke-width="1.5"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </details>
+            </details-modal>
+            <a class="header__icon header__icon--account link focus-inset" href="#local-account-pending" data-local-account aria-label="Conta">
+              <svg class="icon icon-account" viewBox="0 0 18 19" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M6 4.5a3 3 0 116 0 3 3 0 01-6 0zm3-4a4 4 0 100 8 4 4 0 000-8zm5.58 12.15c1.12.82 1.83 2.24 1.91 4.85H1.51c.08-2.6.79-4.03 1.9-4.85C4.66 11.75 6.5 11.5 9 11.5s4.35.26 5.58 1.15zM9 10.5c-2.5 0-4.65.24-6.17 1.35C1.27 12.98.5 14.93.5 18v.5h17V18c0-3.07-.77-5.02-2.33-6.15-1.52-1.1-3.67-1.35-6.17-1.35z" fill="currentColor"/></svg>
+            </a>
+            <a class="header__icon header__icon--cart link focus-inset" href="/cart/" aria-label="Carrinho">
+              <svg class="icon icon-cart-empty" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="m15.75 11.8h-3.16l-.77 11.6a5 5 0 0 0 4.99 5.34h7.38a5 5 0 0 0 4.99-5.33l-.78-11.61zm0 1h-2.22l-.71 10.67a4 4 0 0 0 3.99 4.27h7.38a4 4 0 0 0 4-4.27l-.72-10.67h-2.22v.63a4.75 4.75 0 1 1 -9.5 0zm8.5 0h-7.5v.63a3.75 3.75 0 1 0 7.5 0z" fill="currentColor" fill-rule="evenodd"/></svg>
+            </a>
+          </div>
+        </header>
+      </div>
+    </div>

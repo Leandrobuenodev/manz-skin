@@ -1,7 +1,7 @@
 {%- liquid
   assign soaps_url = section.settings.button_link
-  if soaps_url == blank and collection != blank
-    assign soaps_url = collection.url | append: '#manz-soaps-products'
+  if soaps_url == blank
+    assign soaps_url = '#manz-soaps-products'
   endif
 -%}
 

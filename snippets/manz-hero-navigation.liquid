@@ -1,5 +1,29 @@
+{%- liquid
+  assign current = current | default: ''
+  assign manz_menu = menu | default: section.settings.menu | default: linklists['main-menu']
+  assign soaps_url = section.settings.hero_soaps_link
+  if soaps_url == blank
+    assign soaps_url = routes.collections_url | append: '/body'
+    if collections['body'] != blank
+      assign soaps_url = collections['body'].url
+    endif
+  endif
+  assign tracking_url = section.settings.hero_tracking_link
+  if tracking_url == blank
+    assign tracking_url = '/pages/rastreamento-de-pedidos'
+    if pages['rastreamento-de-pedidos'] != blank
+      assign tracking_url = pages['rastreamento-de-pedidos'].url
+    endif
+  endif
+  assign catalog_url = section.settings.hero_catalog_link | default: routes.all_products_collection_url
+-%}
 <nav class="manz-hero-nav{% if mobile %} manz-hero-nav--mobile{% endif %}" aria-label="{% if mobile %}Navegação mobile{% else %}Navegação principal{% endif %}">
-  <a class="manz-hero-nav__link" href="{{ routes.root_url }}"{% if request.page_type == 'index' %} aria-current="page"{% endif %}>Início</a>
-  {%- if collections['body'] != blank -%}<a class="manz-hero-nav__link" href="{{ collections['body'].url }}"{% if collection.handle == 'body' %} aria-current="page"{% endif %}>Sabonetes</a>{%- endif -%}
-  {%- if pages['rastreamento-de-pedidos'] != blank -%}<a class="manz-hero-nav__link" href="{{ pages['rastreamento-de-pedidos'].url }}"{% if request.page_type == 'page' and template.suffix == 'rastreamento' %} aria-current="page"{% endif %}>Rastreamento de pedidos</a>{%- endif -%}
+  {%- for link in manz_menu.links -%}
+    <a class="manz-hero-nav__link" href="{{ link.url | escape }}"{% if link.current %} aria-current="page"{% elsif current == 'home' and link.url == routes.root_url or current == 'soaps' and link.url == soaps_url or current == 'all-products' and link.url == catalog_url or current == 'tracking' and link.url == tracking_url %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+  {%- else -%}
+    <a class="manz-hero-nav__link" href="{{ routes.root_url }}"{% if current == 'home' %} aria-current="page"{% endif %}>Início</a>
+    <a class="manz-hero-nav__link" href="{{ soaps_url | escape }}"{% if current == 'soaps' %} aria-current="page"{% endif %}>Sabonetes</a>
+    <a class="manz-hero-nav__link" href="{{ catalog_url | escape }}"{% if current == 'all-products' %} aria-current="page"{% endif %}>Todos os produtos</a>
+    <a class="manz-hero-nav__link" href="{{ tracking_url | escape }}"{% if current == 'tracking' %} aria-current="page"{% endif %}>Rastreamento de pedidos</a>
+  {%- endfor -%}
 </nav>

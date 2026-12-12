@@ -1,7 +1,7 @@
 {% comment %}theme-check-disable UndefinedObject{% endcomment %}
 {{ 'manz-policy.css' | asset_url | stylesheet_tag }}
 
-<main class="manz-policy page-width section-{{ section.id }}-padding">
+<div class="manz-policy page-width section-{{ section.id }}-padding">
   {%- if policy.title != blank -%}
     <p class="manz-policy__eyebrow">MANZ SKIN · INFORMAÇÕES</p>
     <h1 class="manz-policy__title">{{ policy.title | escape }}</h1>
@@ -9,7 +9,7 @@
   {%- if policy.body != blank -%}
     <div class="manz-policy__body rte">{{ policy.body }}</div>
   {%- endif -%}
-</main>
+</div>
 
 {%- style -%}
   .section-{{ section.id }}-padding {

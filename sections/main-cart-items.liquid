@@ -22,24 +22,35 @@
 {%- unless settings.cart_type == 'drawer' -%}
   <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
 {%- endunless -%}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
 
 <script src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></script>
 
 <cart-items class="gradient color-{{ section.settings.color_scheme }} isolate{% if cart == empty %} is-empty{% else %} section-{{ section.id }}-padding{% endif %}">
   <div class="page-width">
     <div class="title-wrapper-with-link">
-      <h1 class="title title--primary">{{ 'sections.cart.title' | t }}</h1>
+      <h1 class="title title--primary">Carrinho</h1>
       <a href="{{ routes.all_products_collection_url }}" class="underlined-link">
-        {{- 'general.continue_shopping' | t -}}
+        Voltar à loja
       </a>
     </div>
 
     <div class="cart__warnings">
-      <h1 class="cart__empty-text">Seu carrinho está vazio</h1>
-      <p class="manz-cart-empty-description">Encontre seu próximo cuidado natural.</p>
-      <a href="{{ routes.all_products_collection_url }}" class="button">
-        Explorar produtos
-      </a>
+      <div class="manz-cart-empty-panel">
+        <div class="manz-cart-empty-copy">
+          <h1 class="cart__empty-text">O carrinho está vazio</h1>
+          <p class="manz-cart-empty-description">Parece que você ainda não adicionou nenhum produto por aqui.</p>
+        </div>
+        <a href="{{ routes.all_products_collection_url }}" class="button">Voltar à loja</a>
+      </div>
+
+      <div class="manz-cart-empty-mobile">
+        <h1 class="cart__empty-text">Seu carrinho está vazio</h1>
+        <p class="manz-cart-empty-description">Encontre seu próximo cuidado natural.</p>
+        <a href="{{ routes.all_products_collection_url }}" class="button">Explorar produtos</a>
+      </div>
+
+      {% render 'manz-cart-recommendations', section: section %}
 
       {%- if shop.customer_accounts_enabled and customer == null -%}
         <h2 class="cart__login-title">{{ 'sections.cart.login.title' | t }}</h2>
@@ -251,6 +262,9 @@
                               <input
                                 class="quantity__input"
                                 data-quantity-variant-id="{{ item.variant.id }}"
+                                data-line-key="{{ item.key | escape }}"
+                                data-product-id="{{ item.product_id }}"
+                                data-line-price="{{ item.final_line_price }}"
                                 type="number"
                                 name="updates[]"
                                 value="{{ item.quantity }}"
@@ -484,7 +498,12 @@
       "unit": "px",
       "label": "t:sections.all.padding.padding_bottom",
       "default": 36
-    }
+    },
+    { "type": "header", "content": "Sugestões do carrinho" },
+    { "type": "checkbox", "id": "cart_recommendations_enabled", "label": "Exibir sugestões", "default": true },
+    { "type": "text", "id": "cart_recommendations_heading", "label": "Título das sugestões", "default": "Sugestões para você" },
+    { "type": "product_list", "id": "cart_recommendation_products", "label": "Produtos sugeridos", "limit": 4, "info": "Se estiver vazio, os produtos sugeridos atuais continuam sendo exibidos." },
+    { "type": "checkbox", "id": "cart_recommendations_mobile", "label": "Exibir sugestões em dispositivos móveis", "default": false }
   ]
 }
 {% endschema %}

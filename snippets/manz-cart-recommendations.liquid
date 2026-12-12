@@ -1,0 +1,54 @@
+{%- liquid
+  assign recommendation_products = section.settings.cart_recommendation_products
+  if recommendation_products == blank
+    assign recommendation_products = 'argila-vermelha-manteiga-de-karite-laranja-doce,argila-rosa-manteiga-de-cacau-lavanda,sabonete-verde,sabonete-preto' | split: ','
+  endif
+-%}
+
+{%- if section.settings.cart_recommendations_enabled -%}
+<section class="manz-cart-recommendations{% if section.settings.cart_recommendations_mobile %} manz-cart-recommendations--mobile-visible{% endif %}" aria-labelledby="ManzCartRecommendationsTitle-{{ section.id }}">
+  <h2 id="ManzCartRecommendationsTitle-{{ section.id }}">{{ section.settings.cart_recommendations_heading | default: 'Sugestões para você' | escape }}</h2>
+  <div class="manz-cart-recommendations__grid">
+    {%- for selected_product in recommendation_products -%}
+      {%- if selected_product.handle != blank -%}
+        {%- assign recommendation = selected_product -%}
+      {%- else -%}
+        {%- assign recommendation = all_products[selected_product] -%}
+      {%- endif -%}
+      {%- if recommendation != blank -%}
+        {%- assign recommendation_variant = recommendation.selected_or_first_available_variant -%}
+        <article class="manz-cart-recommendation-card{% unless recommendation.available %} is-unavailable{% endunless %}">
+          <a class="manz-cart-recommendation-card__image" href="{{ recommendation.url }}" tabindex="-1" aria-hidden="true">
+            {%- if recommendation.featured_image -%}
+              {{ recommendation.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120, 180, 240', alt: recommendation.title }}
+            {%- endif -%}
+          </a>
+          <div class="manz-cart-recommendation-card__details">
+            <a class="manz-cart-recommendation-card__title" href="{{ recommendation.url }}">{{ recommendation.title | escape }}</a>
+            <div class="manz-cart-recommendation-card__price">{% render 'price', product: recommendation, use_variant: true %}</div>
+            {%- if recommendation_variant.available and recommendation.has_only_default_variant -%}
+              {%- assign recommendation_form_id = 'ManzCartRecommendation-' | append: section.id | append: '-' | append: forloop.index -%}
+              <product-form data-section-id="{{ section.id }}" data-cart-recommendation>
+                <div class="product-form__error-message-wrapper" role="alert" hidden>
+                  <span class="product-form__error-message"></span>
+                </div>
+                {%- form 'product', recommendation, id: recommendation_form_id, class: 'manz-cart-recommendation-card__form', data-type: 'add-to-cart-form' -%}
+                  <input type="hidden" name="id" value="{{ recommendation_variant.id }}">
+                  <button class="manz-cart-recommendation-card__add" type="submit" name="add">
+                    <span>Adicionar</span>
+                    {% render 'loading-spinner' %}
+                  </button>
+                {%- endform -%}
+              </product-form>
+            {%- elsif recommendation.available and recommendation.has_only_default_variant == false -%}
+              <a class="manz-cart-recommendation-card__add" href="{{ recommendation.url }}">Escolher opções</a>
+            {%- else -%}
+              <button class="manz-cart-recommendation-card__add" type="button" disabled>Indisponível</button>
+            {%- endif -%}
+          </div>
+        </article>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+{%- endif -%}

@@ -8,23 +8,28 @@ if (!customElements.get('product-form')) {
         this.form = this.querySelector('form');
         this.form.querySelector('[name=id]').disabled = false;
         this.form.addEventListener('submit', this.onSubmitHandler.bind(this));
-        this.cart = document.querySelector('cart-notification') || document.querySelector('cart-drawer');
+        this.isCartRecommendation = this.hasAttribute('data-cart-recommendation');
+        // Depois da primeira adição, recarregar também o rodapé, o total e o botão de checkout.
+        if (!this.isCartRecommendation)
+          this.cart = document.querySelector('cart-notification') || document.querySelector('cart-drawer');
         this.submitButton = this.querySelector('[type="submit"]');
 
-        if (document.querySelector('cart-drawer')) this.submitButton.setAttribute('aria-haspopup', 'dialog');
+        if (this.cart?.matches('cart-drawer')) this.submitButton.setAttribute('aria-haspopup', 'dialog');
 
         this.hideErrors = this.dataset.hideErrors === 'true';
       }
 
       onSubmitHandler(evt) {
         evt.preventDefault();
-        if (this.submitButton.getAttribute('aria-disabled') === 'true') return;
+        if (this.submitButton.disabled || this.submitButton.getAttribute('aria-disabled') === 'true') return;
+        if (this.isCartRecommendation && document.querySelector('[data-cart-recommendation] .loading')) return;
 
         this.handleErrorMessage();
 
         this.submitButton.setAttribute('aria-disabled', true);
         this.submitButton.classList.add('loading');
-        this.querySelector('.loading__spinner').classList.remove('hidden');
+        const spinner = this.querySelector('.loading__spinner');
+        spinner?.classList.remove('hidden');
 
         const config = fetchConfig('javascript');
         config.headers['X-Requested-With'] = 'XMLHttpRequest';
@@ -40,9 +45,17 @@ if (!customElements.get('product-form')) {
           this.cart.setActiveElement(document.activeElement);
         }
         config.body = formData;
+        if (this.isCartRecommendation) config.signal = AbortSignal.timeout?.(15000);
 
         fetch(`${routes.cart_add_url}`, config)
-          .then((response) => response.json())
+          .then(async (result) => {
+            const response = await result.json();
+            if (!result.ok && !response.status) throw new Error('Cart add failed');
+            if (this.isCartRecommendation && !response.status && String(response.variant_id ?? response.id) !== formData.get('id')) {
+              throw new Error('Unexpected cart variant');
+            }
+            return response;
+          })
           .then((response) => {
             if (response.status) {
               publish(PUB_SUB_EVENTS.cartError, {
@@ -51,7 +64,7 @@ if (!customElements.get('product-form')) {
                 errors: response.errors || response.description,
                 message: response.message,
               });
-              this.handleErrorMessage(response.description);
+              this.handleErrorMessage(response.description || response.message || window.cartStrings.error);
 
               const soldOutMessage = this.submitButton.querySelector('.sold-out-message');
               if (!soldOutMessage) return;
@@ -89,13 +102,14 @@ if (!customElements.get('product-form')) {
             }
           })
           .catch((e) => {
+            this.handleErrorMessage(window.cartStrings.error);
             console.error(e);
           })
           .finally(() => {
             this.submitButton.classList.remove('loading');
             if (this.cart && this.cart.classList.contains('is-empty')) this.cart.classList.remove('is-empty');
             if (!this.error) this.submitButton.removeAttribute('aria-disabled');
-            this.querySelector('.loading__spinner').classList.add('hidden');
+            spinner?.classList.add('hidden');
           });
       }
 

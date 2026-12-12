@@ -1,0 +1,37 @@
+{
+  "collections": {
+    "sabonetes-de-tratamento": [
+      "leite-de-de-amendoas-palmarosa-geranio",
+      "rosa-mosqueta-alecrim-lavanda",
+      "sabonete-de-calendula",
+      "sabonete-de-germe-de-trigo",
+      "serum-de-lavanda",
+      "tonico-facial"
+    ],
+    "acessorios": [
+      "faixa-de-skincare",
+      "vale-presente-manzskin"
+    ]
+  },
+  "editorialImages": {
+    "argila-amarela-argila-roxa-manteiga-de-manga-geranio": "manz-soap-editorial-yellow-clay.png",
+    "argila-branca-rosa-mosqueta-palmarosa": "manz-soap-photo-white-clay-rosehip.jpg",
+    "argila-rosa-manteiga-de-cacau-lavanda": "manz-soap-photo-pink-clay-lavender.jpg",
+    "argila-vermelha-manteiga-de-karite-laranja-doce": "manz-soap-editorial-red-clay.png",
+    "sabonete-preto": "manz-soap-photo-black-charcoal-rosemary.jpg",
+    "sabonete-verde": "manz-soap-photo-green-clay-calendula.jpg"
+  },
+  "newSoapImages": {
+    "argila-branca-rosa-mosqueta-palmarosa": "manz-soap-photo-white-clay-rosehip.jpg",
+    "argila-rosa-manteiga-de-cacau-lavanda": "manz-soap-photo-pink-clay-lavender.jpg",
+    "sabonete-preto": "manz-soap-photo-black-charcoal-rosemary.jpg",
+    "sabonete-verde": "manz-soap-photo-green-clay-calendula.jpg"
+  },
+  "unavailableCategories": [
+    "Kits"
+  ],
+  "pendingImages": [
+    "sabonete-de-calendula",
+    "sabonete-de-germe-de-trigo"
+  ]
+}

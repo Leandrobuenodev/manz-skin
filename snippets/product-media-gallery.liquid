@@ -41,6 +41,17 @@
   if is_duplicate
     assign id_append = '-duplicate'
   endif
+
+  assign show_thumbnails = false
+  if media_count > 0
+    if section.settings.mobile_thumbnails == 'show'
+      assign show_thumbnails = true
+    elsif section.settings.gallery_layout contains 'thumbnail'
+      if media_count > 1 or section.settings.manz_editorial
+        assign show_thumbnails = true
+      endif
+    endif
+  endif
 -%}
 
 <media-gallery
@@ -161,10 +172,7 @@
       {{ 'products.product.xr_button' | t }}
     </button>
   {%- endif -%}
-  {%- if media_count > 1
-    and section.settings.gallery_layout contains 'thumbnail'
-    or section.settings.mobile_thumbnails == 'show'
-  -%}
+  {%- if show_thumbnails -%}
     <slider-component
       id="GalleryThumbnails-{{ section.id }}{{ id_append }}"
       class="thumbnail-slider slider-mobile-gutter quick-add-hidden{% unless section.settings.gallery_layout contains 'thumbnail' %} medium-hide large-up-hide{% endunless %}{% if section.settings.mobile_thumbnails != 'show' %} small-hide{% endif %}{% if media_count <= 3 %} thumbnail-slider--no-slide{% endif %}"
@@ -228,7 +236,6 @@
                   widths: '54, 74, 104, 162, 208, 324, 416',
                   id: thumbnail_id,
                   alt: featured_media.alt
-                | escape
               }}
             </button>
           </li>
@@ -286,7 +293,6 @@
                     widths: '54, 74, 104, 162, 208, 324, 416',
                     id: thumbnail_id,
                     alt: media.alt
-                  | escape
                 }}
               </button>
             </li>

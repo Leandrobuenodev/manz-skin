@@ -125,6 +125,12 @@
     linear-gradient(180deg, rgb(0 0 0 / 20%) 0%, rgb(0 0 0 / 9%) 22%, transparent 46%);
 }
 
+.manz-hero-v2-shell .manz-hero-carousel__picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .manz-hero-v2__portrait {
   display: block;
   width: 100%;

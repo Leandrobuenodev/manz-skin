@@ -1,3 +1,51 @@
+// Agrupa edições da mesma linha e serializa as gravações que substituem seções do Dawn.
+const cartWrites = {
+  pending: new Map(),
+  version: 0,
+  needsReview: false,
+
+  schedule(key, write, immediate = false) {
+    this.version++;
+    this.pending.set(key, write);
+    clearTimeout(this.timer);
+    if (immediate) this.flush();
+    else this.timer = setTimeout(() => this.flush(), ON_CHANGE_DEBOUNCE_TIMER);
+  },
+
+  async flush() {
+    clearTimeout(this.timer);
+    while (this.running || this.pending.size) {
+      if (!this.running) {
+        const [key, write] = this.pending.entries().next().value;
+        this.pending.delete(key);
+        this.running = Promise.resolve()
+          .then(write)
+          .catch(() => {
+            if (key !== 'note') this.needsReview = true;
+            else if (!this.pending.has(key)) this.retryNote = write;
+            const errors = document.getElementById('cart-errors') || document.getElementById('CartDrawer-CartErrors');
+            if (errors) errors.textContent = window.cartStrings.error;
+          })
+          .finally(() => { this.running = null; });
+      }
+      await this.running;
+    }
+  },
+
+  async prepareCheckout() {
+    // Também dispara o change se a finalização partiu do teclado ou de outro script.
+    if (document.activeElement?.matches('.quantity__input')) document.activeElement.blur();
+    if (this.retryNote) {
+      this.schedule('note', this.retryNote);
+      this.retryNote = null;
+    }
+    await this.flush();
+    const ready = !this.needsReview && !this.retryNote;
+    this.needsReview = false;
+    return ready;
+  },
+};
+
 class CartRemoveButton extends HTMLElement {
   constructor() {
     super();
@@ -18,11 +66,9 @@ class CartItems extends HTMLElement {
     this.lineItemStatusElement =
       document.getElementById('shopping-cart-line-item-status') || document.getElementById('CartDrawer-LineItemStatus');
 
-    const debouncedOnChange = debounce((event) => {
-      this.onChange(event);
-    }, ON_CHANGE_DEBOUNCE_TIMER);
-
-    this.addEventListener('change', debouncedOnChange.bind(this));
+    this.addEventListener('change', (event) => {
+      if (event.target.matches('.quantity__input[data-index]')) this.onChange(event);
+    });
   }
 
   cartUpdateUnsubscriber = undefined;
@@ -43,7 +89,8 @@ class CartItems extends HTMLElement {
   }
 
   onChange(event) {
-    this.updateQuantity(event.target.dataset.index, event.target.value, document.activeElement.getAttribute('name'), event.target.dataset.quantityVariantId);
+    const { index, quantityVariantId } = event.target.dataset;
+    this.updateQuantity(index, event.target.value, document.activeElement.getAttribute('name'), quantityVariantId);
   }
 
   onCartUpdate() {
@@ -104,30 +151,46 @@ class CartItems extends HTMLElement {
   }
 
   updateQuantity(line, quantity, name, variantId) {
+    const input = this.querySelector(`.quantity__input[data-index="${line}"]`);
+    const key = input.dataset.lineKey;
+    const amount = Number(quantity);
+    cartWrites.schedule(key || line, () => {
+      // Uma remoção anterior pode ter mudado a posição, inclusive entre variantes iguais.
+      const current = key
+        ? Array.from(this.querySelectorAll('[data-line-key]')).find((item) => item.dataset.lineKey === key)
+        : this.querySelector(`.quantity__input[data-index="${line}"]`);
+      if (!current || quantity === '' || !Number.isSafeInteger(amount) || amount < 0) {
+        if (current) current.value = current.defaultValue;
+        throw new Error('Invalid cart change');
+      }
+      return this.changeLine(current, amount, name, variantId);
+    }, quantity === 0);
+  }
+
+  changeLine(quantityElement, quantity, name, variantId) {
+    const { index: line, lineKey } = quantityElement.dataset;
     this.enableLoading(line);
 
     const body = JSON.stringify({
-      line,
+      ...(lineKey ? { id: lineKey } : { line }),
       quantity,
       sections: this.getSectionsToRender().map((section) => section.section),
       sections_url: window.location.pathname,
     });
 
-    fetch(`${routes.cart_change_url}`, { ...fetchConfig(), ...{ body } })
-      .then((response) => {
-        return response.text();
-      })
-      .then((state) => {
-        const parsedState = JSON.parse(state);
-        const quantityElement =
-          document.getElementById(`Quantity-${line}`) || document.getElementById(`Drawer-quantity-${line}`);
-        const items = document.querySelectorAll('.cart-item');
+    return fetch(routes.cart_change_url, { ...fetchConfig(), body, signal: AbortSignal.timeout?.(15000) })
+      .then(async (response) => {
+        const parsedState = await response.json();
+        const items = this.querySelectorAll('.cart-item');
 
         if (parsedState.errors) {
+          cartWrites.needsReview = true;
           quantityElement.value = quantityElement.getAttribute('value');
           this.updateLiveRegions(line, parsedState.errors);
           return;
         }
+        if (!response.ok || !Array.isArray(parsedState.items) || !parsedState.sections)
+          throw new Error('Invalid cart response');
 
         this.classList.toggle('is-empty', parsedState.item_count === 0);
         const cartDrawerWrapper = document.querySelector('cart-drawer');
@@ -144,9 +207,13 @@ class CartItems extends HTMLElement {
             section.selector
           );
         });
-        const updatedValue = parsedState.items[line - 1] ? parsedState.items[line - 1].quantity : undefined;
+        const updatedItem = parsedState.items[line - 1];
+        const updatedValue = updatedItem?.quantity;
         let message = '';
-        if (items.length === parsedState.items.length && updatedValue !== parseInt(quantityElement.value)) {
+        const removed = items.length > parsedState.items.length && !parsedState.items.some((item) => item.key === lineKey);
+        const matched = updatedValue === quantity && String(updatedItem?.variant_id) === quantityElement.dataset.quantityVariantId;
+        if (quantity === 0 ? !removed : !matched) {
+          cartWrites.needsReview = true;
           if (typeof updatedValue === 'undefined') {
             message = window.cartStrings.error;
           } else {
@@ -169,10 +236,9 @@ class CartItems extends HTMLElement {
 
         publish(PUB_SUB_EVENTS.cartUpdate, { source: 'cart-items', cartData: parsedState, variantId: variantId });
       })
-      .catch(() => {
-        this.querySelectorAll('.loading__spinner').forEach((overlay) => overlay.classList.add('hidden'));
-        const errors = document.getElementById('cart-errors') || document.getElementById('CartDrawer-CartErrors');
-        errors.textContent = window.cartStrings.error;
+      .catch((error) => {
+        quantityElement.value = quantityElement.defaultValue;
+        throw error;
       })
       .finally(() => {
         this.disableLoading(line);
@@ -182,7 +248,7 @@ class CartItems extends HTMLElement {
   updateLiveRegions(line, message) {
     const lineItemError =
       document.getElementById(`Line-item-error-${line}`) || document.getElementById(`CartDrawer-LineItemError-${line}`);
-    if (lineItemError) lineItemError.querySelector('.cart-item__error-text').innerHTML = message;
+    if (lineItemError) lineItemError.querySelector('.cart-item__error-text').textContent = message;
 
     this.lineItemStatusElement.setAttribute('aria-hidden', true);
 
@@ -233,13 +299,23 @@ if (!customElements.get('cart-note')) {
       constructor() {
         super();
 
-        this.addEventListener(
-          'change',
-          debounce((event) => {
-            const body = JSON.stringify({ note: event.target.value });
-            fetch(`${routes.cart_update_url}`, { ...fetchConfig(), ...{ body } });
-          }, ON_CHANGE_DEBOUNCE_TIMER)
-        );
+        const queueNote = (event) => {
+          const note = event.target.value;
+          if (this.lastNote === note) return;
+          this.lastNote = note;
+          cartWrites.retryNote = null;
+          cartWrites.schedule('note', async () => {
+            const response = await fetch(routes.cart_update_url, {
+              ...fetchConfig(), body: JSON.stringify({ note }), signal: AbortSignal.timeout?.(15000),
+            });
+            const cart = await response.json();
+            if (!response.ok || cart.errors || !('note' in cart) || (cart.note ?? '').replace(/\r\n/g, '\n') !== note) {
+              throw new Error('Cart note not saved');
+            }
+          });
+        };
+        this.addEventListener('input', queueNote);
+        this.addEventListener('change', queueNote);
       }
     }
   );

@@ -5,14 +5,13 @@ if (!customElements.get('pickup-availability')) {
       constructor() {
         super();
 
-        if (!this.hasAttribute('available')) return;
-
         this.errorHtml = this.querySelector('template').content.firstElementChild.cloneNode(true);
         this.onClickRefreshList = this.onClickRefreshList.bind(this);
-        this.fetchAvailability(this.dataset.variantId);
+        if (this.hasAttribute('available')) this.fetchAvailability(this.dataset.variantId);
       }
 
       fetchAvailability(variantId) {
+        this.dataset.variantId = variantId;
         let rootUrl = this.dataset.rootUrl;
         if (!rootUrl.endsWith('/')) {
           rootUrl = rootUrl + '/';
@@ -22,12 +21,14 @@ if (!customElements.get('pickup-availability')) {
         fetch(variantSectionUrl)
           .then((response) => response.text())
           .then((text) => {
+            if (this.dataset.variantId !== String(variantId)) return;
             const sectionInnerHTML = new DOMParser()
               .parseFromString(text, 'text/html')
               .querySelector('.shopify-section');
             this.renderPreview(sectionInnerHTML);
           })
           .catch((e) => {
+            if (this.dataset.variantId !== String(variantId)) return;
             const button = this.querySelector('button');
             if (button) button.removeEventListener('click', this.onClickRefreshList);
             this.renderError();

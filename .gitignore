@@ -1,0 +1,9 @@
+node_modules/
+test-results/
+test-results-*/
+playwright-report/
+preview-dist/
+audit-results/
+*.log
+*.zip
+local-preview/**/captur*/

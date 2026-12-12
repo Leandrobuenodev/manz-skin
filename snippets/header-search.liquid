@@ -46,6 +46,7 @@
               class="search__input field__input"
               id="{{ input_id }}"
               type="search"
+              enterkeyhint="search"
               name="q"
               value="{{ search.terms | escape }}"
               placeholder="Buscar produtos..."
@@ -63,7 +64,6 @@
               {%- endif -%}
             >
             <label class="field__label" for="{{ input_id }}">{{ 'general.search.search' | t }}</label>
-            <span class="manz-search-modal__placeholder" aria-hidden="true">Buscar produtos...</span>
             <input type="hidden" name="options[prefix]" value="last">
             <button
               type="reset"
@@ -72,11 +72,6 @@
             >
               <svg class="icon icon-close" aria-hidden="true" focusable="false">
                 <use xlink:href="#icon-reset">
-              </svg>
-            </button>
-            <button class="search__button field__button" aria-label="{{ 'general.search.search' | t }}">
-              <svg class="icon icon-search" aria-hidden="true" focusable="false">
-                <use href="#icon-search">
               </svg>
             </button>
           </div>

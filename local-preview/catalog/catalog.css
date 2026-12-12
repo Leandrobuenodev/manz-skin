@@ -1,0 +1,19 @@
+html { font-size: 62.5%; }
+.manz-catalog-preview { margin: 0; background: #f5f1ea; color: #302c26; font-family: "Manz Jost", sans-serif; }
+.manz-catalog-preview *, .manz-catalog-preview *::before, .manz-catalog-preview *::after { box-sizing: border-box; }
+.manz-catalog-preview .collection-hero__title { margin: 0; }
+.manz-catalog-preview .collection-hero__description p { margin: 0; }
+.manz-catalog-preview .collection-hero__inner { margin: auto; }
+.manz-catalog-preview .card__heading a { color: inherit; text-decoration: none; }
+.manz-catalog-preview .quick-add__submit { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+.manz-catalog-preview .quick-add__submit::after { content: none; }
+.manz-catalog-preview .card__availability { margin: 4px 0 0; color: #625d53; font-family: "Manz Jost", sans-serif; font-size: 12px; line-height: 1.5; }
+.manz-catalog-notice { max-width: 1320px; margin: 0 auto; padding: 14px 24px 22px; font-size: 12px; line-height: 1.6; }
+.manz-catalog-notice p { margin: 0 0 8px; }
+.manz-catalog-notice a { color: inherit; text-underline-offset: 3px; }
+.manz-catalog-preview .manz-category-grid .card__content { position: relative; }
+.manz-catalog-preview .manz-category-grid .card__heading a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.manz-catalog-preview .manz-category-grid .quick-add { z-index: 2; }
+@media(max-width:749px) {
+  .manz-catalog-notice { padding-right: 20px; padding-left: 20px; }
+}

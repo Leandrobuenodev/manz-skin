@@ -1,0 +1,173 @@
+/* Local-only visual refinements for the Hero V2 review page. */
+body.manz-hero-v2-active .section-header {
+  position: absolute !important;
+  z-index: 5;
+  top: 0 !important;
+  right: 0;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  transform: none !important;
+}
+
+body.manz-hero-v2-active .section-header .header-wrapper {
+  background: transparent;
+  border: 0;
+}
+
+body.manz-hero-v2-active .section-header .header {
+  width: 100%;
+  max-width: none;
+  min-height: clamp(76px, 8vw, 94px);
+  padding-inline: clamp(20px, 3.4vw, 46px);
+  column-gap: 0;
+}
+
+body.manz-hero-v2-active .section-header .header > .manz-hero-nav {
+  max-width: calc(50% - 126px);
+  gap: clamp(12px, 1.35vw, 23px);
+}
+
+body.manz-hero-v2-active .section-header .manz-hero-nav__link {
+  min-height: 44px;
+  color: #fff;
+  font-size: clamp(11px, 0.88vw, 13px);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 68%), 0 2px 12px rgb(0 0 0 / 28%);
+}
+
+body.manz-hero-v2-active .section-header .header__heading-link,
+body.manz-hero-v2-active .section-header .header__icon {
+  text-shadow: 0 1px 10px rgb(0 0 0 / 35%);
+}
+
+body.manz-hero-v2-active .section-header .manz-hero-wordmark {
+  font-size: 48px;
+}
+
+body.manz-hero-v2-active .section-header .header__icon {
+  color: #fff;
+  filter: drop-shadow(0 1px 4px rgb(0 0 0 / 38%));
+}
+
+@media (min-width: 990px) {
+.manz-hero-v2-shell .manz-hero__copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(225px, 0.7fr);
+  align-items: end;
+  column-gap: clamp(28px, 4vw, 64px);
+  row-gap: 10px;
+  max-width: none;
+  box-sizing: border-box;
+  padding-left: clamp(20px, 1.15vw, 22px);
+  padding-right: clamp(22px, 3.1vw, 52px);
+}
+
+.manz-hero-v2-shell .manz-hero__eyebrow {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: clamp(11px, 0.8vw, 13px);
+  letter-spacing: 0.16em;
+}
+
+.manz-hero-v2-shell .manz-hero__title {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 0;
+  font-size: clamp(70px, 6.5vw, 112px);
+  line-height: 0.96;
+}
+
+.manz-hero-v2-shell .manz-hero__caption {
+  grid-column: 1;
+  grid-row: 3;
+  align-self: start;
+  margin: 0;
+  font-size: clamp(15px, 1.05vw, 17px);
+  line-height: 1.55;
+  letter-spacing: 0.045em;
+}
+
+}
+
+@media (min-width: 750px) and (max-width: 989px) {
+  body.manz-hero-v2-active .section-header .header {
+    min-height: 68px;
+    padding-inline: clamp(16px, 3vw, 26px);
+  }
+
+  body.manz-hero-v2-active .section-header .manz-hero-wordmark {
+    font-size: 36px;
+  }
+
+  .manz-hero-v2__panel:has(header-drawer details[open]) {
+    z-index: 4;
+  }
+
+  .manz-hero-v2-shell .manz-hero__copy {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 8px;
+    max-width: 640px;
+  }
+
+  .manz-hero-v2-shell .manz-hero__eyebrow,
+  .manz-hero-v2-shell .manz-hero__title,
+  .manz-hero-v2-shell .manz-hero__caption {
+    grid-column: 1;
+  }
+
+  .manz-hero-v2-shell .manz-hero__title {
+    grid-row: auto;
+    font-size: clamp(54px, 9.5vw, 78px);
+    line-height: 0.94;
+  }
+
+  .manz-hero-v2-shell .manz-hero__caption {
+    grid-row: auto;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 749px) {
+  body.manz-hero-v2-active .section-header .header {
+    min-height: calc(70px + env(safe-area-inset-top, 0px));
+    padding: max(6px, env(safe-area-inset-top, 0px)) 8px 0;
+  }
+
+  body.manz-hero-v2-active .section-header .manz-hero-wordmark {
+    font-size: clamp(23px, 6vw, 27px);
+  }
+
+  body.manz-hero-v2-active .section-header .header__icon {
+    min-width: 40px;
+    width: 40px;
+    min-height: 44px;
+    filter: none;
+  }
+
+  body.manz-hero-v2-active .section-header .manz-hero-nav--mobile .manz-hero-nav__link {
+    min-height: 52px;
+    font-size: 12px;
+    letter-spacing: 0.09em;
+    text-shadow: none;
+    box-shadow: none;
+  }
+
+  .manz-hero-v2__panel:has(header-drawer details[open]) {
+    z-index: 4;
+  }
+}
+
+@media (max-width: 360px) {
+  body.manz-hero-v2-active .section-header .manz-hero-wordmark {
+    font-size: 22px;
+  }
+
+  body.manz-hero-v2-active .section-header .header__icons .header__search {
+    position: static;
+    left: auto;
+  }
+}

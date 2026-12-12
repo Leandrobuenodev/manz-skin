@@ -90,7 +90,15 @@
                     {% render block %}
                   {%- when 'text' -%}
                     <div class="footer-block__details-content rte">
-                      {{ block.settings.subtext }}
+                      {%- assign footer_contact = block.settings.subtext -%}
+                      {%- assign support_email = settings.manz_contact_email | default: 'manzskinn@gmail.com' -%}
+                      {%- capture support_email_href -%}mailto:{{ support_email | escape }}{%- endcapture -%}
+                      {%- assign footer_contact = block.settings.subtext | replace: 'mailto:contato@manzskin.com.br', support_email_href -%}
+                      {%- assign footer_contact = footer_contact | replace: 'mailto:manzskinn@gmail.com', support_email_href -%}
+                      {%- assign support_whatsapp = settings.manz_contact_whatsapp | default: '5511942503000' | remove: '+' | remove: ' ' | remove: '-' | remove: '(' | remove: ')' -%}
+                      {%- capture support_whatsapp_url -%}https://wa.me/{{ support_whatsapp }}{%- endcapture -%}
+                      {%- assign footer_contact = footer_contact | replace: 'https://wa.me/5511942503000', support_whatsapp_url -%}
+                      {{ footer_contact }}
                     </div>
                   {%- when 'link_list' -%}
                     {%- if block.settings.menu != blank -%}

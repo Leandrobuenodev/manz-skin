@@ -34,6 +34,14 @@
     ]
   },
   {
+    "name": "Contato Manz Skin",
+    "settings": [
+      { "type": "text", "id": "manz_contact_email", "label": "E-mail de atendimento", "info": "Usado no texto padrão da página de rastreamento. O e-mail atual é mantido até confirmação." },
+      { "type": "text", "id": "manz_contact_whatsapp", "label": "WhatsApp de atendimento", "info": "Número internacional com DDI e DDD, somente dígitos. O número atual é mantido até confirmação." },
+      { "type": "text", "id": "manz_contact_whatsapp_message", "label": "Mensagem inicial do WhatsApp", "info": "Deixe vazio para usar o link direto sem mensagem preenchida." }
+    ]
+  },
+  {
     "name": "t:settings_schema.colors.name",
     "settings": [
       {

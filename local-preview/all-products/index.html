@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR" class="js">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Todos os produtos | Manz Skin</title>
+  <meta name="description" content="Cuidado natural para uma beleza real, todos os dias.">
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/component-search.css">
+  <link rel="stylesheet" href="../../assets/component-menu-drawer.css">
+  <link rel="stylesheet" href="../../assets/component-card.css">
+  <link rel="stylesheet" href="../../assets/component-price.css">
+  <link rel="stylesheet" href="../hero-v1/local.css">
+  <link rel="stylesheet" href="../../assets/manz-hero-v1.css">
+  <link rel="stylesheet" href="../../assets/manz-hero-v2.css?v=search-desktop-20261026b">
+  <link rel="stylesheet" href="../../assets/manz-category-collection.css">
+  <link rel="stylesheet" href="../../assets/manz-catalog.css?v=catalog-editorial-1">
+  <script src="../../assets/global.js" defer></script>
+  <script src="../../assets/details-modal.js" defer></script>
+  <script src="../navigation.js?v=integrated-navigation-20261103" defer></script>
+  <script src="../catalog/catalog.js?v=local-search-20261103" defer></script>
+<link rel="stylesheet" href="../../assets/manz-mobile-header.css">
+<link rel="stylesheet" href="../navigation.css"><link rel="stylesheet" href="../preview-ui.css">
+</head>
+<body class="manz-catalog-page manz-hero-page manz-hero-v2-active">
+  <a class="local-skip-link" href="#MainContent">Pular para os produtos</a>
+    <!-- MANZ_SHARED_HEADER -->
+  <main id="MainContent">
+    <section class="manz-catalog-cover manz-catalog-cover--with-image">
+      <img class="manz-catalog-cover__image" src="../../assets/manz-catalog-cover-mediterranean.png" width="2172" height="724" alt="" loading="eager" fetchpriority="high">
+      <div class="manz-catalog-cover__copy">
+        <h1>Todos os produtos</h1>
+        <div>Cuidado natural para uma beleza real, todos os dias.</div>
+      </div>
+    </section>
+    <div class="manz-catalog-toolbar">
+      <p class="manz-catalog-count" data-catalog-count>Carregando produtos…</p>
+      <nav class="manz-catalog-categories" aria-label="Categorias de produtos">
+        <a href="/local-preview/all-products/" data-catalog-collection="all">Todos</a>
+        <a href="?collection=body" data-catalog-collection="body">Sabonetes</a>
+        <a href="?collection=sabonetes-de-tratamento" data-catalog-collection="sabonetes-de-tratamento">Skincare</a>
+      </nav>
+      <form class="manz-catalog-sort" method="get">
+        <label for="CatalogSortLocal">Ordenar por:</label>
+        <select id="CatalogSortLocal" name="sort_by" data-local-catalog-sort>
+          <option value="soap-first">Sabonetes primeiro</option><option value="manual">Destaques</option><option value="title-ascending">Nome: A–Z</option>
+          <option value="title-descending">Nome: Z–A</option><option value="price-ascending">Menor preço</option>
+          <option value="price-descending">Maior preço</option>
+        </select>
+      </form>
+    </div>
+    <p class="manz-catalog-search-query" data-catalog-query hidden></p>
+    <p class="manz-catalog-empty" data-catalog-empty role="status" hidden></p>
+    <p class="visually-hidden" data-catalog-status role="status"></p>
+    <noscript><p><a href="https://manz.skin/collections/all">Consultar produtos na loja Manz Skin</a></p></noscript>
+    <section class="manz-category-grid" aria-label="Catálogo de produtos">
+      <div class="collection page-width"><ul class="product-grid" id="product-grid" data-storefront-catalog="all" data-editorial-catalog aria-busy="true"></ul></div>
+    </section>
+  </main>
+</body></html>

@@ -29,7 +29,7 @@
     {%- if slide_blocks.size > 0 -%}
       {%- for block in slide_blocks -%}
         {%- liquid
-          assign slide_alt = block.settings.alt
+          assign slide_alt = block.settings.alt | default: block.settings.image.alt
           assign focus_x = block.settings.focus_x | default: 50
           assign focus_y = block.settings.focus_y | default: 50
           if view_mode == 'mobile'
@@ -64,6 +64,7 @@
             else
               assign default_alt = 'Fotografia da campanha Manz Skin'
           endcase
+          assign mobile_asset_file = blank
           if view_mode == 'mobile'
             case block.settings.fallback_asset
               when 'dsc00712'
@@ -84,8 +85,6 @@
               when 'dsc00785'
                 assign mobile_asset_file = 'manz-home-mobile-06-dsc00785.jpg'
                 assign default_alt = 'Modelo ruiva segurando um sabonete artesanal'
-              else
-                assign mobile_asset_file = blank
             endcase
             if mobile_asset_file != blank
               assign mobile_asset_url_800 = mobile_asset_file | replace: '.jpg', '-800.jpg' | asset_url
@@ -110,11 +109,32 @@
           style="--manz-hero-slide-focus-x: {{ focus_x }}%; --manz-hero-slide-focus-y: {{ focus_y }}%; --manz-hero-slide-mobile-x: {{ mobile_focus_x }}%; --manz-hero-slide-mobile-y: {{ mobile_focus_y }}%; --manz-hero-slide-fit: {{ image_fit }}; --manz-hero-mobile-overlay-opacity: {{ mobile_overlay }}; --manz-hero-mobile-overlay-soft: {{ mobile_overlay_soft }};"
           {{ block.shopify_attributes }}
         >
+          {%- assign use_webp = false -%}
+          {%- if version == 'v2' and view_mode == 'desktop' and forloop.first and block.settings.image == blank and block.settings.use_theme_fallback -%}
+            {%- assign use_webp = true -%}
+          {%- endif -%}
+          {%- assign wrap_image = false -%}
+          {%- if hidden_media != blank or mobile_image != blank or use_webp -%}
+            {%- assign wrap_image = true -%}
+          {%- endif -%}
+          {%- if block.settings.image == blank and mobile_asset_file == blank and block.settings.use_theme_fallback == false -%}
+            {%- assign wrap_image = false -%}
+          {%- endif -%}
+          {%- if wrap_image -%}
+            <picture class="manz-hero-carousel__picture">
+              {%- if hidden_media != blank -%}
+                <source media="{{ hidden_media }}" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+              {%- endif -%}
+              {%- if mobile_image != blank -%}
+                {%- if block.settings.image != blank or mobile_asset_file == blank and block.settings.use_theme_fallback -%}
+                  {% render 'manz-hero-mobile-image-source', image: mobile_image %}
+                {%- endif -%}
+              {%- endif -%}
+              {%- if use_webp -%}
+                <source type="image/webp" sizes="{{ sizes }}" srcset="{{ 'manz-hero-slide-01-retrato-tres-mulheres-1200.webp' | asset_url }} 1200w, {{ 'manz-hero-slide-01-retrato-tres-mulheres.webp' | asset_url }} 1672w">
+              {%- endif -%}
+          {%- endif -%}
           {%- if block.settings.image != blank -%}
-            {%- if mobile_image != blank -%}
-              <picture class="manz-hero-carousel__picture">
-                {% render 'manz-hero-mobile-image-source', image: mobile_image %}
-            {%- endif -%}
             {{ block.settings.image | image_url: width: 2880 | image_tag:
               class: image_class,
               widths: '960, 1440, 1920, 2400, 2880',
@@ -123,9 +143,6 @@
               fetchpriority: image_priority,
               alt: slide_alt
             }}
-            {%- if mobile_image != blank -%}
-              </picture>
-            {%- endif -%}
           {%- elsif view_mode == 'mobile' and mobile_asset_file != blank -%}
             <img
               class="{{ image_class }}"
@@ -140,10 +157,11 @@
               decoding="async"
             >
           {%- elsif block.settings.use_theme_fallback -%}
-            {% render 'manz-hero-carousel-fallback-image', index: forloop.index, version: version, image_class: image_class, sizes: sizes, alt: slide_alt, loading: image_loading, fetchpriority: image_priority, mobile_image: mobile_image %}
+            {% render 'manz-hero-carousel-fallback-image', index: forloop.index, version: version, image_class: image_class, sizes: sizes, alt: slide_alt, loading: image_loading, fetchpriority: image_priority %}
           {%- else -%}
             <div class="manz-hero-carousel__empty" aria-hidden="true"></div>
           {%- endif -%}
+          {%- if wrap_image -%}</picture>{%- endif -%}
         </div>
       {%- endfor -%}
     {%- elsif legacy_image != blank -%}
@@ -155,8 +173,11 @@
         aria-roledescription="slide"
         aria-label="1 de 1"
       >
-        {%- if legacy_mobile_image != blank -%}
+        {%- if legacy_mobile_image != blank or hidden_media != blank -%}
           <picture class="manz-hero-carousel__picture">
+            {%- if hidden_media != blank -%}
+              <source media="{{ hidden_media }}" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+            {%- endif -%}
             {% render 'manz-hero-mobile-image-source', image: legacy_mobile_image %}
         {%- endif -%}
         {{ legacy_image | image_url: width: 2880 | image_tag:
@@ -167,7 +188,7 @@
           fetchpriority: 'high',
           alt: legacy_alt | default: legacy_image.alt
         }}
-        {%- if legacy_mobile_image != blank -%}
+        {%- if legacy_mobile_image != blank or hidden_media != blank -%}
           </picture>
         {%- endif -%}
       </div>

@@ -1,0 +1,23 @@
+{
+  "name": "manz-skin-theme-audit",
+  "private": true,
+  "scripts": {
+    "preview:build": "node scripts/build-static-preview.mjs",
+    "preview:serve": "python scripts/serve-preview.py",
+    "preview": "npm run preview:build && npm run preview:serve",
+    "start": "npm run preview",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "node scripts/run-unit.cjs",
+    "test:e2e": "npm run preview:build && playwright test --config tests/integrated-navigation-playwright.config.cjs",
+    "test:integrated-navigation": "npm run preview:build && playwright test --config tests/integrated-navigation-playwright.config.cjs",
+    "test:catalog-refinement": "npm run preview:build && playwright test --config tests/catalog-refinement-playwright.config.cjs",
+    "test:home2": "npm run preview:build && playwright test --config tests/home2-playwright.config.cjs",
+    "test:product": "npm run preview:build && node --test tests/product-integration.test.cjs",
+    "test:shopify": "playwright test --config tests/shopify.config.cjs",
+    "test:theme": "node scripts/theme-check.cjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1",
+    "liquidjs": "10.31.0"
+  }
+}

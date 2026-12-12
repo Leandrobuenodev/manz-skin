@@ -109,11 +109,11 @@ class PredictiveSearch extends SearchForm {
     const searchForTextElement = this.querySelector('[data-predictive-search-search-for-text]');
     const currentButtonText = searchForTextElement?.innerText;
     if (currentButtonText) {
-      if (currentButtonText.match(new RegExp(previousTerm, 'g')).length > 1) {
+      if (!previousTerm || currentButtonText.split(previousTerm).length > 2) {
         // The new term matches part of the button text and not just the search term, do not replace to avoid mistakes
         return;
       }
-      const newButtonText = currentButtonText.replace(previousTerm, newTerm);
+      const newButtonText = currentButtonText.replace(previousTerm, () => newTerm);
       searchForTextElement.innerText = newButtonText;
     }
   }

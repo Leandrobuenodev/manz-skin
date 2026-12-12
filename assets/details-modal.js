@@ -37,8 +37,8 @@ class DetailsModal extends HTMLElement {
   }
 
   close(focusToggle = true) {
-    removeTrapFocus(focusToggle ? this.summaryToggle : null);
     this.detailsContainer.removeAttribute('open');
+    removeTrapFocus(focusToggle ? this.summaryToggle : null);
     document.body.removeEventListener('click', this.onBodyClickEvent);
     document.body.classList.remove('overflow-hidden');
   }

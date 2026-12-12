@@ -15,8 +15,20 @@
 <script src="{{ 'main-search.js' | asset_url }}" defer="defer"></script>
 
 <style>
+  .template-search {
+    color: #302e27;
+    font-family: 'Manz Jost', sans-serif;
+  }
+
   .template-search__header {
     margin-bottom: 3rem;
+  }
+
+  .template-search__header h1 {
+    color: inherit;
+    font: 400 clamp(42px, 6vw, 72px) / 1 'Manz Bodoni', Georgia, serif;
+    letter-spacing: -.045em;
+    margin: 0;
   }
 
   .template-search__search {
@@ -26,6 +38,25 @@
 
   .template-search__search .search {
     margin-top: 3rem;
+  }
+
+  .template-search__search .field {
+    --inputs-radius: 24px;
+    --inputs-radius-outset: 24px;
+    --color-foreground: 48, 46, 39;
+    --color-background: 248, 246, 240;
+  }
+
+  .template-search__search .field__input {
+    font-family: inherit;
+  }
+
+  .template-search__search .predictive-search {
+    --color-foreground: 48, 46, 39;
+    --color-background: 248, 246, 240;
+    left: 0;
+    width: 100%;
+    border-radius: 14px;
   }
 
   .template-search--empty {
@@ -45,8 +76,8 @@
 
 {%- liquid
   assign sort_by = search.sort_by | default: search.default_sort_by
-  assign terms = search.terms | escape
-  assign search_url = '?q=' | append: terms | append: '&options%5Bprefix%5D=last&sort_by=' | append: sort_by
+  assign terms = search.terms | url_encode
+  assign search_url = routes.search_url | append: '?q=' | append: terms | append: '&options%5Bprefix%5D=last&sort_by=' | append: sort_by
 -%}
 
 {%- style -%}
@@ -84,6 +115,7 @@
                 class="search__input field__input"
                 id="Search-In-Template"
                 type="search"
+                enterkeyhint="search"
                 name="q"
                 value="{{ search.terms | escape }}"
                 placeholder="{{ 'general.search.search' | t }}"
@@ -273,7 +305,6 @@
                   >
                     {%- case item.object_type -%}
                       {%- when 'product' -%}
-                        {%- capture product_settings -%}{%- if section.settings.product_show_vendor -%}vendor,{%- endif -%}title,price{%- endcapture -%}
                         {% render 'card-product',
                           card_product: item,
                           media_aspect_ratio: section.settings.image_ratio,

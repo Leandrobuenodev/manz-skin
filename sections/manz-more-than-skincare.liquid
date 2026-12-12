@@ -7,7 +7,7 @@
   elsif section.settings.plate_image != blank
     assign mobile_benefits_photo_url = section.settings.plate_image | image_url: width: 1200
   elsif section.settings.show_theme_fallback
-    assign mobile_benefits_photo_url = 'manz-more-home2-mobile-final.png' | asset_url
+    assign mobile_benefits_photo_url = 'manz-more-home2-mobile-final.webp' | asset_url
   endif
 %}
 <section class="manz-more" aria-labelledby="ManzMoreHeading-{{ section.id }}" style="--manz-more-section-background: {{ section.settings.section_background }}; --manz-more-heading-color: {{ section.settings.heading_color }}; --manz-more-body-color: {{ section.settings.body_color }}; --manz-more-button-background: {{ section.settings.button_background }}; --manz-more-button-text-color: {{ section.settings.button_text_color }}; --manz-more-features-background: {{ section.settings.features_background }}; --manz-more-features-text-color: {{ section.settings.features_text_color }}{% if mobile_benefits_photo_url != blank %}; --manz-more-benefits-photo: url('{{ mobile_benefits_photo_url }}'){% endif %}">
@@ -16,15 +16,18 @@
       {% if section.settings.plate_image != blank or section.settings.show_theme_fallback %}
         <picture class="manz-more__plate-picture">
           {% if mobile_plate_image != blank %}
-            <source media="(max-width: 749px)" srcset="{{ mobile_plate_image | image_url: width: 1200 }}">
+            <source media="(max-width: 749px)" sizes="100vw" srcset="{{ mobile_plate_image | image_url: width: 480 }} 480w, {{ mobile_plate_image | image_url: width: 750 }} 750w, {{ mobile_plate_image | image_url: width: 1200 }} 1200w">
           {% elsif section.settings.show_theme_fallback %}
+            <source media="(max-width: 749px)" type="image/webp" srcset="{{ 'manz-more-home2-mobile-final.webp' | asset_url }}">
             <source media="(max-width: 749px)" type="image/png" srcset="{{ 'manz-more-home2-mobile-final.png' | asset_url }}">
             <source media="(max-width: 749px)" type="image/jpeg" srcset="{{ 'manz-more-home2-carol-plate.jpg' | asset_url }}">
           {% endif %}
           {% if section.settings.plate_image != blank %}
             {{ section.settings.plate_image | image_url: width: 2400 | image_tag: class: 'manz-more__plate-image', widths: '960, 1448, 1920, 2400', sizes: '100vw', loading: 'lazy', decoding: 'async', alt: '' }}
           {% else %}
+            <source media="(min-width: 990px)" type="image/webp" srcset="{{ 'manz-more-home-web-plate.webp' | asset_url }}">
             <source media="(min-width: 990px)" type="image/png" srcset="{{ 'manz-more-home-web-plate.png' | asset_url }}">
+            <source type="image/webp" srcset="{{ 'manz-more-plate-v1.webp' | asset_url }}">
             <img class="manz-more__plate-image" src="{{ 'manz-more-plate-v1.png' | asset_url }}" width="1448" height="1086" alt="" loading="lazy" decoding="async">
           {% endif %}
         </picture>

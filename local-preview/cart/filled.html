@@ -1,0 +1,165 @@
+<!-- Visual populated-cart fixture only; controls intentionally disabled; Shopify cart is rendered by main-cart-items.liquid. -->
+<!doctype html>
+<html lang="pt-BR" class="js">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seu carrinho | Manz Skin</title>
+  <meta name="description" content="Cuidado natural para uma beleza real, todos os dias.">
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/component-search.css">
+  <link rel="stylesheet" href="../../assets/component-menu-drawer.css">
+  <link rel="stylesheet" href="../../assets/component-card.css">
+  <link rel="stylesheet" href="../../assets/component-price.css">
+  <link rel="stylesheet" href="../hero-v1/local.css">
+  <link rel="stylesheet" href="../../assets/manz-hero-v1.css">
+  <link rel="stylesheet" href="../../assets/manz-hero-v2.css?v=search-desktop-20261026b">
+  <link rel="stylesheet" href="../../assets/manz-category-collection.css">
+  <link rel="stylesheet" href="../../assets/manz-catalog.css?v=catalog-editorial-1">
+  <script src="../../assets/constants.js" defer></script><script src="../../assets/pubsub.js" defer></script><script src="../../assets/global.js" defer></script>
+  <script src="../../assets/details-modal.js" defer></script>
+  <script src="../navigation.js?v=integrated-navigation-20261103" defer></script>
+<link rel="stylesheet" href="../../assets/manz-mobile-header.css">
+<link rel="stylesheet" href="../../assets/component-cart.css">
+<link rel="stylesheet" href="../../assets/component-cart-items.css">
+<link rel="stylesheet" href="../../assets/component-totals.css">
+<link rel="stylesheet" href="../../assets/section-footer.css">
+<link rel="stylesheet" href="../../assets/manz-footer.css">
+<link rel="stylesheet" href="../../assets/manz-cart.css">
+<link rel="stylesheet" href="../../assets/component-list-social.css">
+<link rel="stylesheet" href="../navigation.css"><link rel="stylesheet" href="../preview-ui.css">
+</head>
+<body class="manz-cart-page manz-catalog-page manz-hero-page manz-hero-v2-active">
+  <a class="local-skip-link" href="#MainContent">Pular para os produtos</a>
+  <div class="section-header shopify-section-group-header-group">
+      <div class="header-wrapper">
+        <header class="header header--top-center header--mobile-center page-width header--has-menu header--has-account">
+          <nav class="manz-hero-nav" aria-label="Navegação principal">
+            <a class="manz-hero-nav__link" href="/local-preview/hero-v2/" data-local-route="home" aria-current="page">INÍCIO</a>
+            <a class="manz-hero-nav__link" href="/local-preview/soaps/" data-local-route="soaps">SABONETES</a>
+            <a class="manz-hero-nav__link" href="https://manz.skin/pages/rastreamento-de-pedidos">RASTREAMENTO DE PEDIDOS</a>
+          </nav>
+
+          <header-drawer data-breakpoint="tablet">
+            <details id="Details-menu-drawer-container" class="menu-drawer-container">
+              <summary class="header__icon header__icon--menu header__icon--summary link focus-inset" aria-label="Menu" aria-controls="menu-drawer" aria-expanded="false">
+                <span>
+                  <svg class="icon icon-hamburger" viewBox="0 0 18 16" fill="none" aria-hidden="true"><path d="M1 .5a.5.5 0 100 1h15.71a.5.5 0 000-1H1zM.5 8a.5.5 0 01.5-.5h15.71a.5.5 0 010 1H1A.5.5 0 01.5 8zm0 7a.5.5 0 01.5-.5h15.71a.5.5 0 010 1H1a.5.5 0 01-.5-.5z" fill="currentColor"/></svg>
+                  <svg class="icon icon-close" viewBox="0 0 18 17" fill="none" aria-hidden="true"><path d="M1 1l16 15M17 1 1 16" stroke="currentColor" stroke-width="1"/></svg>
+                </span>
+              </summary>
+              <div id="menu-drawer" class="menu-drawer motion-reduce">
+                <div class="menu-drawer__inner-container">
+                  <div class="menu-drawer__navigation-container">
+                    <nav class="menu-drawer__navigation" aria-label="Menu mobile">
+                      <ul class="menu-drawer__menu has-submenu list-menu" role="list">
+                        <li class="manz-hero-drawer-links">
+                          <nav class="manz-hero-nav manz-hero-nav--mobile" aria-label="Navegação mobile">
+                            <a class="manz-hero-nav__link" href="/local-preview/hero-v2/" data-local-route="home">INÍCIO</a>
+                            <a class="manz-hero-nav__link" href="/local-preview/soaps/" data-local-route="soaps">SABONETES</a>
+                            <a class="manz-hero-nav__link" href="https://manz.skin/pages/rastreamento-de-pedidos">RASTREAMENTO DE PEDIDOS</a>
+                          </nav>
+                        </li>
+                      </ul>
+                    </nav>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </header-drawer>
+
+          <div class="header__heading">
+            <a class="header__heading-link link link--text focus-inset" href="/local-preview/hero-v2/" data-local-route="home" aria-label="Manz Skin, início"><span class="manz-hero-wordmark">manzskin</span></a>
+          </div>
+
+          <div class="header__icons">
+            <details-modal class="header__search">
+              <details>
+                <summary class="header__icon header__icon--search header__icon--summary link focus-inset modal__toggle" aria-haspopup="dialog" aria-label="Buscar">
+                  <span>
+                    <svg class="modal__toggle-open icon icon-search" viewBox="0 0 18 19" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.03 11.68A5.784 5.784 0 112.85 3.5a5.784 5.784 0 018.18 8.18zm.26 1.12a6.78 6.78 0 11.72-.7l5.4 5.4a.5.5 0 11-.71.7l-5.41-5.4z" fill="currentColor"/></svg>
+                    <svg class="modal__toggle-close icon icon-close" viewBox="0 0 18 19" fill="none" aria-hidden="true"><path d="m3 3 12 12M15 3 3 15" stroke="currentColor" stroke-width="1.5"/></svg>
+                  </span>
+                </summary>
+                <div class="search-modal modal__content gradient" role="dialog" aria-modal="true" aria-label="Buscar produtos">
+                  <div class="modal-overlay"></div>
+                  <div class="search-modal__content search-modal__content-bottom" tabindex="-1">
+                    <form action="/local-preview/all-products/" method="get" role="search" class="search search-modal__form">
+                      <div class="field">
+                        <input class="search__input field__input" id="ManzCatalogSearch" type="search" name="q" placeholder="Buscar produtos..." aria-label="Buscar produtos" autocorrect="off" autocomplete="off" autocapitalize="off" spellcheck="false">
+                        <label class="field__label visually-hidden" for="ManzCatalogSearch">Buscar produtos</label>
+                        <span class="manz-search-modal__placeholder" aria-hidden="true">Buscar produtos...</span>
+
+                        <button class="search__button field__button" type="submit" aria-label="Enviar busca">
+                          <svg class="icon icon-search" viewBox="0 0 18 19" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.03 11.68A5.784 5.784 0 112.85 3.5a5.784 5.784 0 018.18 8.18zm.26 1.12a6.78 6.78 0 11.72-.7l5.4 5.4a.5.5 0 11-.71.7l-5.41-5.4z" fill="currentColor"/></svg>
+                        </button>
+                      </div>
+                    </form>
+                    <button type="button" class="search-modal__close-button modal__close-button link link--text focus-inset" aria-label="Fechar busca">
+                      <svg class="icon icon-close" viewBox="0 0 18 19" fill="none" aria-hidden="true"><path d="m3 3 12 12M15 3 3 15" stroke="currentColor" stroke-width="1.5"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </details>
+            </details-modal>
+            <a class="header__icon header__icon--account link focus-inset" href="#local-account-pending" data-local-account aria-label="Conta">
+              <svg class="icon icon-account" viewBox="0 0 18 19" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M6 4.5a3 3 0 116 0 3 3 0 01-6 0zm3-4a4 4 0 100 8 4 4 0 000-8zm5.58 12.15c1.12.82 1.83 2.24 1.91 4.85H1.51c.08-2.6.79-4.03 1.9-4.85C4.66 11.75 6.5 11.5 9 11.5s4.35.26 5.58 1.15zM9 10.5c-2.5 0-4.65.24-6.17 1.35C1.27 12.98.5 14.93.5 18v.5h17V18c0-3.07-.77-5.02-2.33-6.15-1.52-1.1-3.67-1.35-6.17-1.35z" fill="currentColor"/></svg>
+            </a>
+            <a class="header__icon header__icon--cart link focus-inset" href="/local-preview/cart/" aria-label="Carrinho">
+              <svg class="icon icon-cart-empty" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="m15.75 11.8h-3.16l-.77 11.6a5 5 0 0 0 4.99 5.34h7.38a5 5 0 0 0 4.99-5.33l-.78-11.61zm0 1h-2.22l-.71 10.67a4 4 0 0 0 3.99 4.27h7.38a4 4 0 0 0 4-4.27l-.72-10.67h-2.22v.63a4.75 4.75 0 1 1 -9.5 0zm8.5 0h-7.5v.63a3.75 3.75 0 1 0 7.5 0z" fill="currentColor" fill-rule="evenodd"/></svg>
+            </a>
+          </div>
+        </header>
+      </div>
+    </div>
+<main id="MainContent"><cart-items><div class="page-width"><div class="title-wrapper-with-link"><h1 class="title title--primary">Seu carrinho</h1><a href="/local-preview/all-products/" class="underlined-link">Continuar comprando</a></div><form class="cart__contents" id="cart"><div class="cart__items"><table class="cart-items"><thead><tr><th colspan="2">Produto</th><th class="small-hide">Quantidade</th><th class="small-hide right">Total</th></tr></thead><tbody><tr class="cart-item"><td class="cart-item__media"><div class="cart-item__image-container"><img class="cart-item__image" src="../../assets/manz-soap-editorial-yellow-clay.png" width="150" height="150" alt="argila amarela, argila roxa, manteiga de manga & gerânio"></div></td><td class="cart-item__details"><span class="cart-item__name">argila amarela, argila roxa, manteiga de manga & gerânio</span><div class="product-option">R$ 27,00</div></td><td class="cart-item__totals right medium-hide large-up-hide"><span>R$ 27,00</span></td><td class="cart-item__quantity"><div class="cart-item__quantity-wrapper"><quantity-input class="quantity"><button class="quantity__button" name="minus" type="button" aria-label="Diminuir quantidade" disabled>&minus;</button><input class="quantity__input" type="number" value="1" aria-label="Quantidade de argila amarela, argila roxa, manteiga de manga & gerânio" readonly><button class="quantity__button" name="plus" type="button" aria-label="Aumentar quantidade" disabled>+</button></quantity-input><cart-remove-button><button class="button button--tertiary" type="button" aria-label="Remover argila amarela, argila roxa, manteiga de manga & gerânio" disabled>×</button></cart-remove-button></div></td><td class="cart-item__totals right small-hide"><span>R$ 27,00</span></td></tr><tr class="cart-item"><td class="cart-item__media"><div class="cart-item__image-container"><img class="cart-item__image" src="../../assets/manz-soap-editorial-white-clay.png" width="150" height="150" alt="argila branca, rosa mosqueta & palmarosa"></div></td><td class="cart-item__details"><span class="cart-item__name">argila branca, rosa mosqueta & palmarosa</span><div class="product-option">R$ 27,00</div></td><td class="cart-item__totals right medium-hide large-up-hide"><span>R$ 27,00</span></td><td class="cart-item__quantity"><div class="cart-item__quantity-wrapper"><quantity-input class="quantity"><button class="quantity__button" name="minus" type="button" aria-label="Diminuir quantidade" disabled>&minus;</button><input class="quantity__input" type="number" value="1" aria-label="Quantidade de argila branca, rosa mosqueta & palmarosa" readonly><button class="quantity__button" name="plus" type="button" aria-label="Aumentar quantidade" disabled>+</button></quantity-input><cart-remove-button><button class="button button--tertiary" type="button" aria-label="Remover argila branca, rosa mosqueta & palmarosa" disabled>×</button></cart-remove-button></div></td><td class="cart-item__totals right small-hide"><span>R$ 27,00</span></td></tr></tbody></table></div></form></div></cart-items><div id="main-cart-footer"><div class="page-width"><div class="cart__footer"><div class="cart__blocks"><div class="totals"><h2 class="totals__total">Subtotal</h2><p class="totals__total-value">R$ 54,00</p></div><small class="tax-note">Frete calculado na finalização da compra.</small><div class="cart__ctas"><button class="cart__checkout-button button" type="button" disabled>Finalizar compra</button></div><div id="cart-errors" role="alert"></div></div></div></div></div></main><footer class="footer manz-footer" aria-label="Rodapé Manz Skin">
+<div class="footer__content-top page-width">
+        <div class="footer__blocks-wrapper grid">
+          <section class="footer-block grid__item manz-footer__brand">
+            <p class="manz-footer__wordmark">manzskin</p>
+            <ul class="list-unstyled list-social footer__list-social manz-footer__social manz-footer__social--mobile" role="list" aria-label="Redes sociais">
+              <li class="list-social__item"><a href="https://www.facebook.com/people/Manz-Skin/100087001575916/" class="link list-social__link" aria-label="Facebook Manz Skin"><svg class="icon icon-facebook" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M18 10.049C18 5.603 14.419 2 10 2c-4.419 0-8 3.603-8 8.049C2 14.067 4.925 17.396 8.75 18v-5.624H6.719v-2.328h2.03V8.275c0-2.017 1.195-3.132 3.023-3.132.874 0 1.79.158 1.79.158v1.98h-1.009c-.994 0-1.303.621-1.303 1.258v1.51h2.219l-.355 2.326H11.25V18c3.825-.604 6.75-3.933 6.75-7.951Z"/></svg></a></li>
+              <li class="list-social__item"><a href="https://www.instagram.com/manzskin/" class="link list-social__link" aria-label="Instagram Manz Skin"><svg class="icon icon-instagram" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14.5" cy="5.7" r="1" fill="currentColor"/></svg></a></li>
+              <li class="list-social__item"><a href="https://www.tiktok.com/@manzskin" class="link list-social__link" aria-label="TikTok Manz Skin"><svg class="icon icon-tiktok" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10.511 1.705h2.74s-.157 3.51 3.795 3.768v2.711s-2.114.129-3.796-1.158l.028 5.606A5.073 5.073 0 1 1 8.213 7.56h.708v2.785a2.298 2.298 0 1 0 1.618 2.205L10.51 1.705Z"/></svg></a></li>
+            </ul>
+          </section>
+          <nav class="footer-block grid__item manz-footer__links" aria-labelledby="FooterLinksHeading-local">
+            <h2 class="footer-block__heading" id="FooterLinksHeading-local">Links Úteis</h2>
+            <ul class="footer-block__details-content list-unstyled">
+              <li><a href="#" data-local-route="about">Quem somos nós?</a></li>
+              <li><a href="#" data-local-route="privacy-policy">Política de privacidade</a></li>
+              <li><a href="#" data-local-route="refund-policy">Política de devolução e trocas</a></li>
+              <li><a href="#" data-local-route="shipping-policy">Política de frete</a></li>
+              <li><a href="#" data-local-route="terms-of-service">Termos de serviço</a></li>
+              <li><a href="#" data-local-route="tracking">Rastreamento de pedidos</a></li>
+              <li><a href="#" data-local-route="personal-data">O que fazemos com seus dados pessoais?</a></li>
+            </ul>
+          </nav>
+          <section class="footer-block grid__item manz-footer__contact" aria-labelledby="FooterContactHeading-local">
+            <div class="manz-footer__social-group">
+              <span class="manz-footer__social-title">Acompanhe a manzskin</span>
+              <ul class="list-unstyled list-social footer__list-social manz-footer__social manz-footer__social--desktop" role="list" aria-label="Redes sociais">
+              <li class="list-social__item"><a href="https://www.facebook.com/people/Manz-Skin/100087001575916/" class="link list-social__link" aria-label="Facebook Manz Skin"><svg class="icon icon-facebook" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M18 10.049C18 5.603 14.419 2 10 2c-4.419 0-8 3.603-8 8.049C2 14.067 4.925 17.396 8.75 18v-5.624H6.719v-2.328h2.03V8.275c0-2.017 1.195-3.132 3.023-3.132.874 0 1.79.158 1.79.158v1.98h-1.009c-.994 0-1.303.621-1.303 1.258v1.51h2.219l-.355 2.326H11.25V18c3.825-.604 6.75-3.933 6.75-7.951Z"/></svg></a></li>
+              <li class="list-social__item"><a href="https://www.instagram.com/manzskin/" class="link list-social__link" aria-label="Instagram Manz Skin"><svg class="icon icon-instagram" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14.5" cy="5.7" r="1" fill="currentColor"/></svg></a></li>
+              <li class="list-social__item"><a href="https://www.tiktok.com/@manzskin" class="link list-social__link" aria-label="TikTok Manz Skin"><svg class="icon icon-tiktok" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10.511 1.705h2.74s-.157 3.51 3.795 3.768v2.711s-2.114.129-3.796-1.158l.028 5.606A5.073 5.073 0 1 1 8.213 7.56h.708v2.785a2.298 2.298 0 1 0 1.618 2.205L10.51 1.705Z"/></svg></a></li>
+            </ul>
+            </div>
+            <h2 class="footer-block__heading" id="FooterContactHeading-local">Contato</h2>
+            <div class="footer-block__details-content rte">
+              <p>e-Mail: manzskinn@gmail.com</p>
+              <p><a href="https://wa.me/5511942503000?text=Ol%C3%A1+Manz%2C+tudo+bem%3F+Poderiam+me+ajudar%3F" target="_blank" rel="noopener">Whatsapp: (11) 94250 3000</a></p>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="footer__content-bottom">
+        <div class="footer__content-bottom-wrapper page-width">
+          <div class="footer__copyright caption">
+
+            <div class="manz-footer__copyright-copy">
+              <small class="copyright__content">&copy; <span id="ManzFooterYear">2026</span>, <a href="#" data-local-route="home">manzskin</a></small>
+              <small class="copyright__content">Com tecnologia da Shopify</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer></body></html>

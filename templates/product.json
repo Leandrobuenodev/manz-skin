@@ -51,7 +51,7 @@
         "share": {
           "type": "share",
           "settings": {
-            "share_label": "Share"
+            "share_label": "Compartilhar"
           }
         },
         "57760057-defb-4f57-a1dc-64ecaed16584": {
@@ -62,33 +62,54 @@
             "content": "<p>{{ product.metafields.custom.ingredientes | metafield_tag }}</p>",
             "page": ""
           }
+        },
+        "benefits": {
+          "type": "collapsible_tab",
+          "settings": { "heading": "Benefícios", "icon": "plant" }
+        },
+        "usage": {
+          "type": "collapsible_tab",
+          "settings": { "heading": "Como usar", "icon": "check_mark" }
+        },
+        "indication": {
+          "type": "collapsible_tab",
+          "settings": { "heading": "Indicação de uso", "icon": "check_mark" }
+        },
+        "specifications": {
+          "type": "collapsible_tab",
+          "settings": { "heading": "Especificações", "icon": "ruler" }
         }
       },
       "block_order": [
         "vendor",
         "title",
         "price",
+        "description",
         "variant_picker",
         "quantity_selector",
         "buy_buttons",
-        "description",
-        "share",
-        "57760057-defb-4f57-a1dc-64ecaed16584"
+        "benefits",
+        "57760057-defb-4f57-a1dc-64ecaed16584",
+        "usage",
+        "indication",
+        "specifications",
+        "share"
       ],
       "settings": {
         "enable_sticky_info": true,
         "color_scheme": "background-1",
         "media_size": "medium",
         "constrain_to_viewport": true,
-        "media_fit": "contain",
-        "gallery_layout": "stacked",
+        "media_fit": "cover",
+        "gallery_layout": "thumbnail",
         "media_position": "left",
         "image_zoom": "none",
-        "mobile_thumbnails": "hide",
+        "mobile_thumbnails": "show",
         "hide_variants": false,
         "enable_video_looping": false,
-        "padding_top": 24,
-        "padding_bottom": 24
+        "padding_top": 36,
+        "padding_bottom": 40,
+        "manz_editorial": true
       }
     },
     "related-products": {

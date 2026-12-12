@@ -1,0 +1,423 @@
+{
+  "storefront": "https://manz.skin",
+  "fetchedAt": "2026-10-26T15:17:32.901Z",
+  "currency": "BRL",
+  "sources": [
+    "/collections/all/products.json",
+    "/collections/body/products.json",
+    "/cart.js"
+  ],
+  "collections": {
+    "all": [
+      "argila-amarela-argila-roxa-manteiga-de-manga-geranio",
+      "argila-branca-rosa-mosqueta-palmarosa",
+      "argila-rosa-manteiga-de-cacau-lavanda",
+      "argila-vermelha-manteiga-de-karite-laranja-doce",
+      "faixa-de-skincare",
+      "leite-de-de-amendoas-palmarosa-geranio",
+      "rosa-mosqueta-alecrim-lavanda",
+      "sabonete-preto",
+      "sabonete-verde",
+      "sabonete-de-calendula",
+      "sabonete-de-germe-de-trigo",
+      "serum-de-lavanda",
+      "tonico-facial",
+      "vale-presente-manzskin"
+    ],
+    "body": [
+      "sabonete-preto",
+      "sabonete-verde",
+      "argila-branca-rosa-mosqueta-palmarosa",
+      "argila-amarela-argila-roxa-manteiga-de-manga-geranio",
+      "argila-vermelha-manteiga-de-karite-laranja-doce",
+      "argila-rosa-manteiga-de-cacau-lavanda"
+    ]
+  },
+  "products": [
+    {
+      "id": 15295159468336,
+      "handle": "argila-amarela-argila-roxa-manteiga-de-manga-geranio",
+      "title": "argila amarela, argila roxa, manteiga de manga & gerânio",
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0788/7778/6416/files/C8149A50-718F-4835-981A-C78912503727.jpg?v=1790030649",
+          "width": 1181,
+          "height": 1181
+        }
+      ],
+      "variants": [
+        {
+          "id": 67820494160176,
+          "title": "Default Title",
+          "price": "27.00",
+          "compare_at_price": null,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 15295159894320,
+      "handle": "argila-branca-rosa-mosqueta-palmarosa",
+      "title": "argila branca, rosa mosqueta & palmarosa",
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0788/7778/6416/files/EE4447C7-AA05-4CBC-8089-FD5402414E46.jpg?v=1790030716",
+          "width": 1181,
+          "height": 1181
+        }
+      ],
+      "variants": [
+        {
+          "id": 67820495831344,
+          "title": "Default Title",
+          "price": "27.00",
+          "compare_at_price": null,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 15295159042352,
+      "handle": "argila-rosa-manteiga-de-cacau-lavanda",
+      "title": "argila rosa, manteiga de cacau & lavanda",
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0788/7778/6416/files/377C2837-B212-40CF-B063-385A0B73F220.jpg?v=1790030695",
+          "width": 1181,
+          "height": 1181
+        }
+      ],
+      "variants": [
+        {
+          "id": 67820491637040,
+          "title": "Default Title",
+          "price": "27.00",
+          "compare_at_price": null,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 15295159238960,
+      "handle": "argila-vermelha-manteiga-de-karite-laranja-doce",
+      "title": "argila vermelha, manteiga de karité & laranja doce",
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0788/7778/6416/files/IMG-0404.jpg?v=1790030676",
+          "width": 1181,
+          "height": 1181
+        }
+      ],
+      "variants": [
+        {
+          "id": 67820492226864,
+          "title": "Default Title",
+          "price": "27.00",
+          "compare_at_price": null,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 9610594681136,
+      "handle": "faixa-de-skincare",
+      "title": "faixa de cabelo para skincare",
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0788/7778/6416/files/DSC00878.jpg?v=1791391298",
+          "width": 3741,
+          "height": 4302
+        },
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0788/7778/6416/files/55.jpg?v=1791391420",
+          "width": 4128,
+          "height": 4128
+        }
+      ],
+      "variants": [
+        {
+          "id": 49118781800752,
+          "title": "verde com bege",
+          "price": "12.00",
+          "compare_at_price": "19.00",
+          "available": true
+        },
+        {
+          "id": 49118781866288,
+          "title": "bege com bege",
+          "price": "12.00",
+          "compare_at_price": "19.00",
+          "available": true
+        },
+        {
+          "id": 49118781931824,
+          "title": "marrom com bege",
+          "price": "12.00",
+          "compare_at_price": "19.00",
+          "available": true
+        },
+        {
+          "id": 49118781964592,
+          "title": "rosa com rosa",
+          "price": "12.00",
+          "compare_at_price": "19.00",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 15307576967472,
+      "handle": "leite-de-de-amendoas-palmarosa-geranio",
+      "title": "leite de amêndoas, palmarosa & gerânio",
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0788/7778/6416/files/7CBDF739-D78B-4FCA-84D0-5B8BCFC6BE9F.jpg?v=1790379019",
+          "width": 2160,
+          "height": 2160
+        }
+      ],
+      "variants": [
+        {
+          "id": 67852871663920,
+          "title": "Default Title",
+          "price": "45.00",
+          "compare_at_price": null,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 15307574706480,
+      "handle": "rosa-mosqueta-alecrim-lavanda",
+      "title": "rosa mosqueta, alecrim & lavanda",
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0788/7778/6416/files/CC57D126-A882-42E4-967F-359BEB40BC09.jpg?v=1790378900",
+          "width": 3024,
+          "height": 3024
+        }
+      ],
+      "variants": [
+        {
+          "id": 67852866814256,
+          "title": "Default Title",
+          "price": "45.00",
+          "compare_at_price": null,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 8521569501488,
+      "handle": "sabonete-preto",
+      "title": "sabonete de argila preta, carvão ativado & alecrim",
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0788/7778/6416/files/449CA720-F6E7-4E5D-80F9-3FA867C8FE6E.jpg?v=1790030757",
+          "width": 1181,
+          "height": 1181
+        },
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0788/7778/6416/files/666.jpg?v=1791391608",
+          "width": 4128,
+          "height": 4128
+        },
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0788/7778/6416/files/preto.jpg?v=1698261489",
+          "width": 559,
+          "height": 500
+        }
+      ],
+      "variants": [
+        {
+          "id": 45962747248944,
+          "title": "Default Title",
+          "price": "25.00",
+          "compare_at_price": null,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 8521719382320,
+      "handle": "sabonete-verde",
+      "title": "sabonete de argila verde, calêndula & melaleuca",
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0788/7778/6416/files/CFD0FD6E-FD1F-4E1D-A563-F79B291ACAE3.jpg?v=1790030736",
+          "width": 1181,
+          "height": 1181
+        },
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0788/7778/6416/files/FotosSite-ManzSkin_500x500px_1.png?v=1698108562",
+          "width": 500,
+          "height": 500
+        }
+      ],
+      "variants": [
+        {
+          "id": 45964371493168,
+          "title": "Default Title",
+          "price": "27.00",
+          "compare_at_price": null,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 9504464503088,
+      "handle": "sabonete-de-calendula",
+      "title": "sabonete de calêndula",
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0788/7778/6416/files/cura.png?v=1727744533",
+          "width": 1080,
+          "height": 1080
+        }
+      ],
+      "variants": [
+        {
+          "id": 48771964600624,
+          "title": "Default Title",
+          "price": "27.00",
+          "compare_at_price": "0.00",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 9504466960688,
+      "handle": "sabonete-de-germe-de-trigo",
+      "title": "sabonete de germe de trigo",
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0788/7778/6416/files/cura_505fbac1-139f-4665-9bbb-15a41139f426.png?v=1727744656",
+          "width": 1080,
+          "height": 1080
+        }
+      ],
+      "variants": [
+        {
+          "id": 48771970040112,
+          "title": "Default Title",
+          "price": "27.00",
+          "compare_at_price": null,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 15307555701040,
+      "handle": "serum-de-lavanda",
+      "title": "sérum de lavanda",
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0788/7778/6416/files/0F0CACDD-01DE-43D0-8463-CB886B742B64.jpg?v=1790377925",
+          "width": 2730,
+          "height": 2730
+        },
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0788/7778/6416/files/3E5ADEB6-2848-4E19-96CD-69433E9ED571.jpg?v=1790377951",
+          "width": 1677,
+          "height": 1677
+        }
+      ],
+      "variants": [
+        {
+          "id": 67852829098288,
+          "title": "Default Title",
+          "price": "35.00",
+          "compare_at_price": null,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 15307545968944,
+      "handle": "tonico-facial",
+      "title": "tônico facial",
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0788/7778/6416/files/57C86AE8-2057-4990-AD73-D44D1B7A98C7.jpg?v=1790377609",
+          "width": 2173,
+          "height": 2173
+        },
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0788/7778/6416/files/97B6A758-4C47-4845-8E53-BDE956E6B0F3.jpg?v=1790377576",
+          "width": 2402,
+          "height": 2402
+        },
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0788/7778/6416/files/A92A4E81-3F42-49D8-AF0C-6418259D9892.jpg?v=1790377653",
+          "width": 2457,
+          "height": 2457
+        }
+      ],
+      "variants": [
+        {
+          "id": 67852805800240,
+          "title": "Default Title",
+          "price": "70.00",
+          "compare_at_price": null,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 9682639913264,
+      "handle": "vale-presente-manzskin",
+      "title": "Vale presente ManzSkin",
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0788/7778/6416/files/VALEPRESENTESITEEEEEEEEEEEEEEEEEEEEEEEEE.png?v=1734184179",
+          "width": 1080,
+          "height": 1080
+        }
+      ],
+      "variants": [
+        {
+          "id": 49346977071408,
+          "title": "R$70",
+          "price": "70.00",
+          "compare_at_price": null,
+          "available": true
+        },
+        {
+          "id": 49346977104176,
+          "title": "R$100",
+          "price": "100.00",
+          "compare_at_price": null,
+          "available": true
+        },
+        {
+          "id": 49346977136944,
+          "title": "R$150",
+          "price": "150.00",
+          "compare_at_price": null,
+          "available": true
+        },
+        {
+          "id": 49346977169712,
+          "title": "R$200",
+          "price": "200.00",
+          "compare_at_price": null,
+          "available": true
+        },
+        {
+          "id": 49346977202480,
+          "title": "R$250",
+          "price": "250.00",
+          "compare_at_price": null,
+          "available": true
+        },
+        {
+          "id": 49346977235248,
+          "title": "R$300",
+          "price": "300.00",
+          "compare_at_price": null,
+          "available": true
+        }
+      ]
+    }
+  ]
+}

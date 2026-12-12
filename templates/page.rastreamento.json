@@ -4,7 +4,7 @@
       "type": "manz-order-tracking",
       "settings": {
         "heading": "<p>Rastreamento<br>de <em>pedidos</em></p>",
-        "intro": "<p>Acompanhe seu pedido Manz Skin com facilidade. Acesse o Melhor Rastreio, insira seu código de rastreamento e obtenha atualizações sobre a entrega.</p>",
+        "intro": "<p>Acompanhe seu pedido Manz Skin. Acesse o Melhor Rastreio e consulte sua entrega com o código de rastreamento.</p>",
         "button_label": "Acompanhar pedido",
         "button_url": "https://melhorrastreio.com.br/",
         "dispatch_note": "<p>Realizamos postagens de segunda a sexta-feira, em até 1 dia útil após a confirmação do pagamento.</p>",
@@ -16,5 +16,7 @@
       }
     }
   },
-  "order": ["tracking"]
+  "order": [
+    "tracking"
+  ]
 }

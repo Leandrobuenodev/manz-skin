@@ -1,6 +1,3 @@
-@font-face { font-family:'Manz Bodoni'; src:url('manz-bodoni-moda-latin.woff2') format('woff2'); font-style:normal; font-weight:400; font-display:swap; }
-@font-face { font-family:'Manz Jost'; src:url('manz-jost-light-latin.woff2') format('woff2'); font-style:normal; font-weight:300; font-display:swap; }
-
 @font-face { font-family:'Manz Editorial'; src:url('manz-about-cormorant-regular.woff2') format('woff2'); font-style:normal; font-weight:400; font-display:swap; }
 @font-face { font-family:'Manz Editorial'; src:url('manz-about-cormorant-italic.woff2') format('woff2'); font-style:italic; font-weight:400; font-display:swap; }
 
@@ -40,57 +37,6 @@ body.manz-about-page { --manz-about-cream:#f3eee5; --manz-about-ink:#513c2c; --m
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .manz-about__cta { background:rgb(80 82 54 / 76%); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); } }
 .manz-about__cta:hover { background:rgb(80 82 54 / 84%); border-color:rgb(255 255 255 / 68%); box-shadow:0 2px 5px rgb(45 46 25 / 10%),inset 0 1px 0 rgb(255 255 255 / 26%); }
 .manz-about__cta:focus-visible { outline:2px solid var(--manz-about-ink); outline-offset:4px; }
-/* Existing page navigation and global footer, adapted only on this template. */
-.manz-about-header.page-width, .manz-about-preview-header__inner { position:relative; z-index:3; display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); grid-template-areas:none; align-items:center; width:100%; max-width:1448px; min-height:96px; margin:0 auto; padding:5px 28px; box-sizing:border-box; color:var(--manz-about-ink); background:transparent; border:0; }
-.manz-about-page .section-header, .manz-about-preview-header { position:absolute; top:0; left:0; width:100%; z-index:5; margin:0; }
-.manz-about-page .header-wrapper { background:transparent; border:0; }
-.manz-about-header a, .manz-about-preview-header a { color:inherit; font:300 11px/1.4 'Manz Jost',sans-serif; text-decoration:none; }
-.manz-about-header__back, .manz-about-preview-header__back { grid-column:1; justify-self:start; align-self:start; margin-top:7px; padding:5px 8px; background:transparent; border-radius:0; }
-.manz-about-header__wordmark, .manz-about-preview-header__wordmark { position:absolute; left:50%; top:58px; transform:translate(-50%,-50%); color:var(--manz-about-ink) !important; font:400 21px/1 Georgia,serif !important; letter-spacing:.31em; }
-.manz-about-header__actions { grid-column:3; justify-self:end; align-self:start; display:flex; gap:8px; align-items:center; }
-.manz-about-header__all-products, .manz-about-preview-header__products { grid-column:3; justify-self:end; align-self:start; margin-top:7px; padding:5px 8px; text-align:right; background:transparent; border-radius:0; }
-.manz-about-header a.manz-about-header__back,
-.manz-about-preview-header a.manz-about-preview-header__back,
-.manz-about-header a.manz-about-header__all-products,
-.manz-about-preview-header a.manz-about-preview-header__products {
-  display:inline-flex; align-items:center; justify-content:center; gap:6px;
-  min-height:34px; max-width:none; margin-top:7px; padding:0 11px;
-  border:1px solid rgb(255 255 255 / 50%); border-radius:999px;
-  background:rgb(255 253 247 / 90%); color:#513c2c;
-  letter-spacing:.01em; text-align:center; text-decoration:none; white-space:nowrap;
-  font:400 11px/1.2 'Manz Jost',sans-serif;
-  box-shadow:0 1px 3px rgb(45 39 31 / 6%);
-  transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease;
-}
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .manz-about-header a.manz-about-header__back,
-  .manz-about-preview-header a.manz-about-preview-header__back,
-  .manz-about-header a.manz-about-header__all-products,
-  .manz-about-preview-header a.manz-about-preview-header__products {
-    background:rgb(255 253 247 / 72%);
-    -webkit-backdrop-filter:blur(7px);
-    backdrop-filter:blur(7px);
-  }
-}
-.manz-about-header a.manz-about-header__back:hover,
-.manz-about-preview-header a.manz-about-preview-header__back:hover,
-.manz-about-header a.manz-about-header__all-products:hover,
-.manz-about-preview-header a.manz-about-preview-header__products:hover {
-  background:rgb(255 253 247 / 84%); border-color:rgb(255 255 255 / 65%);
-  box-shadow:0 2px 5px rgb(45 39 31 / 8%);
-}
-.manz-about-header a.manz-about-header__back:focus-visible,
-.manz-about-preview-header a.manz-about-preview-header__back:focus-visible,
-.manz-about-header a.manz-about-header__all-products:focus-visible,
-.manz-about-preview-header a.manz-about-preview-header__products:focus-visible {
-  outline:2px solid var(--manz-about-ink); outline-offset:3px;
-}
-.manz-about-header__actions .header__search { display:flex; }
-.manz-about-header__actions .header__icon { width:30px; height:36px; display:flex; align-items:center; justify-content:center; }
-.manz-about-header__actions .header__icon .icon { width:18px; height:18px; }
-.manz-about-header__actions .cart-count-bubble { background:var(--manz-about-olive); color:#fffaf0; }
-
-
 .manz-about-page .manz-footer { --manz-footer-background:#3e401f; --manz-footer-foreground:#f7f4e9; --manz-footer-muted:rgb(247 244 233 / 76%); border-top:0; }
 @media (min-width:1100px) {
  .manz-about-page .manz-footer { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:6px 20px; min-height:82px; padding:12px max(28px,calc((100vw - 1392px) / 2)) !important; margin:0; }
@@ -116,7 +62,6 @@ body.manz-about-page { --manz-about-cream:#f3eee5; --manz-about-ink:#513c2c; --m
 
 @media (max-width:1099px) {
  .manz-about-stage { width:100%; max-width:none; margin:0; container-type:normal; }
- .manz-about-page .section-header, .manz-about-preview-header { position:relative; }
  .manz-about { display:grid; grid-template-columns:minmax(0,1fr); gap:0; min-height:0; padding:0 24px 36px; }
  .manz-about__plate { grid-area:auto; width:calc(100% + 48px); height:clamp(360px,56vw,520px); margin-inline:-24px; }
  .manz-about__plate-picture { height:100%; }
@@ -136,34 +81,11 @@ body.manz-about-page { --manz-about-cream:#f3eee5; --manz-about-ink:#513c2c; --m
  .manz-about__article--invitation .manz-about__article-title { font-size:32px; }
  .manz-about__article--invitation .manz-about__copy { max-width:none; font-size:18px; }
  .manz-about__cta { min-height:44px; font-size:14px; }
- .manz-about-header.page-width, .manz-about-preview-header__inner { min-height:62px; padding:8px 14px; }
- .manz-about-header__wordmark, .manz-about-preview-header__wordmark { top:50%; font-size:18px !important; letter-spacing:.12em; }
- .manz-about-header a, .manz-about-preview-header a { font-size:10px; }
- .manz-about-header a.manz-about-header__back,
- .manz-about-preview-header a.manz-about-preview-header__back,
- .manz-about-header a.manz-about-header__all-products,
- .manz-about-preview-header a.manz-about-preview-header__products {
-   min-height:44px; margin-top:0; padding-inline:9px; font-size:10px;
- }
 }
 @media (max-width:599px) {
  .manz-about { padding-inline:22px; }
  .manz-about__plate { width:calc(100% + 44px); height:clamp(320px,90vw,430px); margin-inline:-22px; }
  .manz-about__plate-image { object-position:100% 50%; }
- .manz-about-header__actions { gap:2px; }
- .manz-about-header__actions .header__icon { width:26px; }
- .manz-about-header.page-width { padding-inline:10px; }
- .manz-about-header__wordmark { font-size:16px !important; letter-spacing:.08em; }
- .manz-about-header a.manz-about-header__back,
- .manz-about-preview-header a.manz-about-preview-header__back,
- .manz-about-header a.manz-about-header__all-products,
- .manz-about-preview-header a.manz-about-preview-header__products { padding-inline:5px; font-size:11px; }
-}
-@media (prefers-reduced-motion:reduce) {
- .manz-about-header a.manz-about-header__back,
- .manz-about-preview-header a.manz-about-preview-header__back,
- .manz-about-header a.manz-about-header__all-products,
- .manz-about-preview-header a.manz-about-preview-header__products { transition:none; }
 }
 @media (min-width:600px) and (max-width:899px) {
  .manz-about__plate { height:clamp(540px,90vw,810px); }
@@ -204,8 +126,6 @@ body.manz-about-page { --manz-about-cream:#f3eee5; --manz-about-ink:#513c2c; --m
   .manz-about__article--invitation .manz-about__article-title em { font-size:1em; color:inherit; }
   .manz-about__article--invitation .manz-about__copy { max-width:32.4586cqw; font-size:1.105cqw; line-height:1.3125; letter-spacing:-.025em; }
   .manz-about__cta { min-height:3.0387cqw; margin-top:.9669cqw; padding:.4144cqw 1.6575cqw; gap:1.0359cqw; font:400 1.3122cqw/1.25 "Times New Roman",serif; letter-spacing:normal; }
-  .manz-about-header.page-width, .manz-about-preview-header__inner { max-width:none; min-height:6.6298vw; }
-  .manz-about-header__wordmark, .manz-about-preview-header__wordmark { top:4.0055vw; font-size:1.6575vw !important; }
   .manz-about-page .shopify-section-group-footer-group { flex:0 0 auto; width:100%; }
   .manz-about-page .manz-footer {
     display:grid;
@@ -260,15 +180,6 @@ body.manz-about-page { --manz-about-cream:#f3eee5; --manz-about-ink:#513c2c; --m
     height:100dvh;
     min-height:100dvh;
   }
-  .manz-about-page .section-header,
-  .manz-about-preview-header { position:absolute; inset:0 0 auto; z-index:5; height:0; }
-  .manz-about-header.page-width,
-  .manz-about-preview-header__inner {
-    width:100%; max-width:none; height:64px; min-height:64px;
-    margin:0; padding:4px clamp(18px,2.5vw,42px);
-  }
-  .manz-about-header__wordmark,
-  .manz-about-preview-header__wordmark { top:50%; font-size:21px !important; }
   .manz-about-page #MainContent {
     display:flex; flex:1 1 auto; min-height:0; width:100%; margin:0; padding:0;
   }
@@ -286,7 +197,7 @@ body.manz-about-page { --manz-about-cream:#f3eee5; --manz-about-ink:#513c2c; --m
     object-fit:cover; object-position:50% 30%;
   }
   .manz-about__editorial {
-    position:relative; align-self:start; top:6.7cqh;
+    position:relative; align-self:start; top:max(6.7cqh, calc(var(--manz-about-header-top, 24px) + var(--manz-glass-header-desktop-height, 53px)));
     width:46.9613cqw; height:auto; margin:0 0 0 30.3867cqw;
     padding:0;
   }
@@ -338,7 +249,7 @@ body.manz-about-page { --manz-about-cream:#f3eee5; --manz-about-ink:#513c2c; --m
 /* At 1440 x 900, keep the larger type clear of the compact footer by
    tightening only editorial spacing; no text size is reduced. */
 @media (min-width:1100px) and (max-width:1599px) and (min-height:880px) {
-  .manz-about__editorial { top:6.2cqh; }
+  .manz-about__editorial { top:max(6.2cqh, calc(var(--manz-about-header-top, 24px) + var(--manz-glass-header-desktop-height, 53px))); }
   .manz-about__opening { width:41cqw; margin-bottom:.8cqh; }
   .manz-about__intro { width:40cqw; }
   .manz-about__article-title { margin-bottom:.65cqh; }
@@ -353,7 +264,6 @@ body.manz-about-page { --manz-about-cream:#f3eee5; --manz-about-ink:#513c2c; --m
 /* Short desktop windows retain the full-width plate and natural page scroll. */
 @media (min-width:1100px) and (max-height:879px) {
   body.manz-about-page { display:block; width:100%; height:auto; min-height:100dvh; }
-  .manz-about-page .section-header, .manz-about-preview-header { position:absolute; }
   .manz-about-page #MainContent { display:block; width:100%; margin:0; padding:0; }
   .manz-about-stage { width:100%; max-width:none; height:auto; min-height:0; margin:0; container-type:inline-size; }
   .manz-about { width:100%; height:auto; min-height:75cqw; }

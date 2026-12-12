@@ -17,25 +17,28 @@
   {% endif %}
   style="--manz-tracking-backdrop: url('{{ tracking_photo_url }}');"
 >
-  {%- if tracking_image != blank -%}
-    {{ tracking_image | image_url: width: 2400 | image_tag:
-      class: 'manz-order-tracking__photo',
-      widths: '750, 1100, 1500, 1920, 2400',
-      sizes: '100vw',
-      loading: 'eager',
-      fetchpriority: 'high',
-      alt: tracking_alt
-    }}
-  {%- else -%}
-    <img
-      class="manz-order-tracking__photo"
-      src="{{ 'manz-tracking-plate.png' | asset_url }}"
-      alt="{{ tracking_alt | escape }}"
-      width="1680"
-      height="941"
-      fetchpriority="high"
-    >
-  {%- endif -%}
+  <picture class="manz-order-tracking__picture">
+    <source media="(max-width: 900px)" srcset="{% if section.settings.mobile_image != blank %}{{ section.settings.mobile_image | image_url: width: 1600 }}{% else %}{{ 'manz-tracking-mobile-portrait.png' | asset_url }}{% endif %}">
+    {%- if tracking_image != blank -%}
+      {{ tracking_image | image_url: width: 2400 | image_tag:
+        class: 'manz-order-tracking__photo',
+        widths: '750, 1100, 1500, 1920, 2400',
+        sizes: '100vw',
+        loading: 'eager',
+        fetchpriority: 'high',
+        alt: tracking_alt
+      }}
+    {%- else -%}
+      <img
+        class="manz-order-tracking__photo"
+        src="{{ 'manz-tracking-plate.png' | asset_url }}"
+        alt="{{ tracking_alt | escape }}"
+        width="1680"
+        height="941"
+        fetchpriority="high"
+      >
+    {%- endif -%}
+  </picture>
 
   <div class="manz-order-tracking__main">
     <div class="manz-order-tracking__copy">
@@ -53,18 +56,11 @@
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h17m-5-5 5 5-5 5" /></svg>
         </a>
       {%- endif -%}
-      {%- if section.settings.dispatch_note != blank or section.settings.contact_note != blank -%}
-        <div class="manz-order-tracking__notes">
-          {%- if section.settings.dispatch_note != blank -%}
-            <div class="manz-order-tracking__note">{{ section.settings.dispatch_note }}</div>
-          {%- endif -%}
-          {%- if section.settings.contact_note != blank -%}
-            <div class="manz-order-tracking__note manz-order-tracking__note--contact">{{ section.settings.contact_note }}</div>
-          {%- endif -%}
-        </div>
-      {%- endif -%}
+      {% render 'manz-order-tracking-notes', settings: section.settings, theme_settings: settings, variant: 'desktop' %}
     </div>
   </div>
+
+  {% render 'manz-order-tracking-notes', settings: section.settings, theme_settings: settings, variant: 'mobile' %}
 
   <div class="manz-order-tracking__panel" aria-label="Informações de rastreamento">
     <article class="manz-order-tracking__item">
@@ -92,11 +88,12 @@
   "enabled_on": { "templates": ["page"] },
   "settings": [
     { "type": "header", "content": "Imagem" },
-    { "type": "image_picker", "id": "editorial_image", "label": "Fotografia da página", "info": "A imagem aprovada já aparece por padrão. Selecione outra imagem para substituí-la." },
+    { "type": "image_picker", "id": "editorial_image", "label": "Fotografia desktop", "info": "A imagem aprovada já aparece por padrão. Selecione outra imagem para substituí-la." },
+    { "type": "image_picker", "id": "mobile_image", "label": "Fotografia mobile", "info": "Em branco, mantem a fotografia mobile atual aprovada." },
     { "type": "text", "id": "image_alt", "label": "Texto alternativo da imagem", "default": "Modelo Manz Skin apresentando produtos em meio à vegetação" },
     { "type": "header", "content": "Título e chamada" },
     { "type": "richtext", "id": "heading", "label": "Título", "default": "<p>Rastreamento<br>de <em>pedidos</em></p>" },
-    { "type": "richtext", "id": "intro", "label": "Descrição", "default": "<p>Acompanhe seu pedido Manz Skin com facilidade. Acesse o Melhor Rastreio, insira seu código de rastreamento e obtenha atualizações sobre a entrega.</p>" },
+    { "type": "richtext", "id": "intro", "label": "Descrição", "default": "<p>Acompanhe seu pedido Manz Skin. Acesse o Melhor Rastreio e consulte sua entrega com o código de rastreamento.</p>" },
     { "type": "text", "id": "button_label", "label": "Texto do botão", "default": "Acompanhar pedido" },
     { "type": "url", "id": "button_url", "label": "Link do botão", "default": "https://melhorrastreio.com.br/" },
     { "type": "richtext", "id": "dispatch_note", "label": "Prazo de postagem", "default": "<p>Realizamos postagens de segunda a sexta-feira, em até 1 dia útil após a confirmação do pagamento.</p>" },
