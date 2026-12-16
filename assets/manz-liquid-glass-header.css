@@ -19,9 +19,9 @@
   --manz-glass-header-max-width: 1900px;
   --manz-glass-header-desktop-height: 53px;
   --manz-glass-header-mobile-height: 42px;
-  --manz-glass-surface: rgb(255 255 255 / 2%);
-  --manz-glass-blur: blur(5px) saturate(110%);
-  --manz-glass-header-top: 54px;
+  --manz-glass-surface: rgb(255 255 255 / 3%);
+  --manz-glass-blur: blur(18px) saturate(115%);
+  --manz-glass-header-top: 24px;
   --manz-glass-header-clearance: calc(var(--manz-glass-header-top) + var(--manz-glass-header-desktop-height) + 16px);
 }
 
@@ -30,15 +30,17 @@ html:has(body.manz-global-header-active) {
 }
 
 body.manz-global-header-active {
-  --manz-header-surface: rgb(247 244 235 / 86%);
-  --manz-header-ink: 48, 46, 39;
-  --manz-header-foreground: rgb(var(--manz-header-ink));
+  --manz-header-surface: var(--manz-glass-surface);
+  --manz-header-ink: 255, 255, 255;
+  --manz-header-foreground: rgb(255 255 255 / 94%);
   --manz-header-foreground-solid: var(--manz-header-foreground);
 }
 
 body.manz-header-contrast-dark {
-  --manz-header-surface: rgb(46 43 33 / 76%);
+  --manz-header-surface: var(--manz-glass-surface);
   --manz-header-ink: 255, 255, 255;
+  --manz-header-foreground: rgb(255 255 255 / 94%);
+  --manz-header-foreground-solid: var(--manz-header-foreground);
 }
 
 .manz-header-clearance {
@@ -69,20 +71,8 @@ body.manz-about-page {
 }
 
 /* Home Shopify section sits before its centered photo; local preview nests it in the frame. */
-body.manz-home-glass-header:has(.manz-hero-v2-shell) .section-header.shopify-section-header-sticky {
+body.manz-home-glass-header .section-header {
   top: max(28px, calc((100svh - min(60vw, 93.333svh)) / 2 + 28px)) !important;
-}
-
-@media (min-width: 750px) {
-  body.manz-global-header-active.manz-home-glass-header:has(.manz-hero-v2-shell) .manz-hero-v2__panel > .section-header.shopify-section-header-sticky {
-    position: fixed !important;
-    top: 24px !important;
-    right: auto !important;
-    left: 50% !important;
-    width: min(calc(94vw - 56px), var(--manz-glass-header-max-width)) !important;
-    margin: 0 !important;
-    transform: translateX(-50%) !important;
-  }
 }
 
 body.manz-global-header-active .section-header .header-wrapper {
@@ -95,7 +85,7 @@ body.manz-global-header-active .section-header .header-wrapper {
   border-radius: 16px;
   background: var(--manz-header-surface) !important;
   color: var(--manz-header-foreground);
-  box-shadow: 0 4px 14px rgb(0 0 0 / 6%);
+  box-shadow: none;
   -webkit-backdrop-filter: var(--manz-glass-blur);
   backdrop-filter: var(--manz-glass-blur);
 }
@@ -139,7 +129,8 @@ body.manz-global-header-active .section-header .header > .manz-hero-nav .manz-he
   letter-spacing: .035em !important;
   line-height: 1;
   text-decoration: none;
-  text-shadow: 0 1px 4px rgb(0 0 0 / 12%);
+  text-shadow: 0 1px 3px rgb(0 0 0 / 64%), 0 0 7px rgb(0 0 0 / 36%);
+  -webkit-text-stroke: .16px rgb(0 0 0 / 34%);
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -184,11 +175,12 @@ body.manz-global-header-active .section-header .manz-hero-wordmark {
   display: block;
   color: var(--manz-header-foreground);
   font-family: 'Manz Bodoni', 'Times New Roman', serif;
-  font-size: 44px !important;
+  font-size: 48px !important;
   font-weight: 400;
   letter-spacing: -.045em;
   line-height: 1;
   white-space: nowrap;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 38%), 0 0 8px rgb(0 0 0 / 32%);
 }
 
 body.manz-global-header-active .section-header .header__icons {
@@ -228,6 +220,7 @@ body.manz-global-header-active .section-header .header__icon {
 body.manz-global-header-active .section-header .header__icon .icon {
   width: 20px;
   height: 20px;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 58%)) drop-shadow(0 0 3px rgb(0 0 0 / 32%));
 }
 
 body.manz-global-header-active .section-header .header__icon--cart .icon {
@@ -486,6 +479,15 @@ body.manz-global-header-active .section-header .header__search .manz-local-searc
     z-index: 40;
   }
 
+  body.manz-global-header-active .section-header:has(header-drawer details[open]) {
+    z-index: 1000;
+  }
+
+  body.manz-global-header-active .section-header:has(header-drawer details[open]) .header-wrapper,
+  body.manz-global-header-active .section-header:has(header-drawer details[open]) .header {
+    overflow: visible;
+  }
+
   body.manz-global-header-active .section-header:has(header-drawer details[open]) .header__icons,
   body.manz-global-header-active .section-header:has(.header__search details[open]) header-drawer > details > summary {
     pointer-events: none;
@@ -556,11 +558,16 @@ body.manz-global-header-active .section-header .header__search .manz-local-searc
   body.manz-global-header-active .section-header .header__search .search-modal__close-button { z-index: 2; }
 
   body.manz-global-header-active .section-header header-drawer .menu-drawer {
-    top: calc(100% + 8px);
+    position: absolute !important;
+    z-index: 1002 !important;
+    top: calc(var(--manz-glass-header-mobile-height) + 10px) !important;
+    left: 0 !important;
     width: min(320px, calc(100vw - 32px));
     height: auto;
-    max-height: min(70vh, 480px);
-    overflow: auto;
+    max-height: min(70vh, calc(100svh - var(--manz-glass-header-top) - var(--manz-glass-header-mobile-height) - 28px));
+    overflow-x: hidden;
+    overflow-y: auto;
+    transform: translateY(-8px);
     border: 1px solid rgb(255 255 255 / 18%);
     border-radius: 16px;
     background: rgb(246 244 237 / 96%);
@@ -568,6 +575,14 @@ body.manz-global-header-active .section-header .header__search .manz-local-searc
     box-shadow: 0 14px 34px rgb(0 0 0 / 18%);
     -webkit-backdrop-filter: blur(18px) saturate(120%);
     backdrop-filter: blur(18px) saturate(120%);
+  }
+
+  body.manz-global-header-active .section-header header-drawer details[open].menu-opening > .menu-drawer {
+    transform: translateY(0) !important;
+  }
+
+  body.manz-global-header-active .section-header header-drawer details[open] > .menu-drawer {
+    transform: translateY(0);
   }
 
   body.manz-global-header-active .section-header header-drawer .menu-drawer__inner-container,
@@ -631,10 +646,10 @@ body.manz-global-header-active .section-header .header__search .manz-local-searc
   body.manz-global-header-active:has(.section-header header-drawer details[open]) { overflow: hidden; }
 }
 
-/* Keep the homepage header on the same viewport coordinates as every other route. */
+/* Align the homepage header with the centered photo frame. */
 body.manz-global-header-active.manz-home-glass-header:has(.manz-hero-v2-shell) .section-header.shopify-section-header-sticky {
   position: fixed !important;
-  top: 24px !important;
+  top: max(28px, calc((100svh - min(60vw, 93.333svh)) / 2 + 28px)) !important;
   right: auto !important;
   left: 50% !important;
   width: min(calc(94vw - 56px), var(--manz-glass-header-max-width)) !important;

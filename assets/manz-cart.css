@@ -566,3 +566,385 @@ body.manz-cart-page {
   .manz-cart-page .manz-cart-recommendations { display: none; }
   .manz-cart-page .manz-cart-recommendations--mobile-visible { display: block; }
 }
+
+/* Mobile cart follows the approved full-bleed photograph and Liquid Glass panels. */
+@media screen and (max-width: 749px) {
+  body.manz-cart-page {
+    min-height: 100svh;
+    background-color: #252c15;
+    background-image: linear-gradient(180deg, rgb(8 12 5 / 12%), rgb(8 12 5 / 25%)), url('manz-cart-trio-background.png');
+    background-position: 10% top;
+    background-size: auto 100svh;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #faf7eb;
+    --color-background: 37, 44, 21;
+    --color-foreground: 250, 247, 235;
+    --color-button: 105, 107, 71;
+    --color-button-text: 255, 253, 247;
+  }
+
+  .manz-cart-page .announcement-bar-section { display: none; }
+
+  .manz-cart-page #MainContent {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 100svh;
+    padding: calc(var(--manz-glass-header-top, 24px) + var(--manz-glass-header-mobile-height, 42px) + 28px) 16px 36px;
+    color: #faf7eb;
+  }
+
+  .manz-cart-page #MainContent .page-width {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 440px;
+    margin-inline: auto;
+    padding-inline: 0;
+  }
+
+  .manz-cart-page #MainContent cart-items,
+  .manz-cart-page #MainContent #main-cart-footer {
+    display: block;
+    width: 100%;
+    margin-inline: auto;
+    background: transparent;
+    color: #faf7eb;
+  }
+
+  .manz-cart-page .title-wrapper-with-link {
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0 0 18px;
+  }
+
+  .manz-cart-page .title-wrapper-with-link .title--primary {
+    margin: 0;
+    color: #faf7eb;
+    font-family: 'Manz Bodoni', Georgia, serif;
+    font-size: clamp(36px, 10vw, 44px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -.04em;
+  }
+
+  .manz-cart-page .title-wrapper-with-link .underlined-link {
+    flex: none;
+    margin-top: 6px;
+    color: rgb(250 247 235 / 92%);
+    font-family: 'Manz Jost', sans-serif;
+    font-size: 12px;
+    text-underline-offset: 3px;
+  }
+
+  .manz-cart-page .manz-cart-actions { flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+  .manz-cart-page .manz-cart-clear { border-color: rgb(250 247 235 / 42%); color: #faf7eb; }
+
+  .manz-cart-page .cart__warnings {
+    box-sizing: border-box;
+    display: grid;
+    width: 100%;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    color: #faf7eb;
+  }
+
+  .manz-cart-page .manz-cart-empty-panel { display: none !important; }
+
+  .manz-cart-page .manz-cart-empty-mobile {
+    display: block;
+    padding: 20px 18px;
+    border-radius: 18px;
+    background: linear-gradient(125deg, rgb(241 236 202 / 15%), rgb(193 199 143 / 7%) 55%, rgb(239 233 193 / 13%));
+    -webkit-backdrop-filter: blur(18px) saturate(112%);
+    backdrop-filter: blur(18px) saturate(112%);
+    box-shadow: inset 0 0 0 1px rgb(248 246 213 / 12%), inset 0 -8px 24px rgb(223 222 166 / 4%);
+    text-align: left;
+  }
+
+  .manz-cart-page .manz-cart-empty-mobile .cart__empty-text {
+    margin: 0;
+    color: #faf7eb;
+    font-family: 'Manz Bodoni', Georgia, serif;
+    font-size: clamp(31px, 8vw, 37px);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -.035em;
+  }
+
+  .manz-cart-page .manz-cart-empty-mobile .manz-cart-empty-description {
+    margin: 9px 0 16px;
+    color: rgb(250 247 235 / 92%);
+    font-family: 'Manz Jost', sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .manz-cart-page #MainContent .manz-cart-empty-mobile .button:not(.button--tertiary) {
+    display: inline-flex;
+    width: auto;
+    min-height: 42px;
+    margin: 0;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: rgb(250 247 235 / 90%);
+    box-shadow: none;
+    color: #343626;
+    font-family: 'Manz Jost', sans-serif;
+    font-size: 14px;
+    text-decoration: none;
+  }
+
+  .manz-cart-page .manz-cart-empty-mobile .button::before,
+  .manz-cart-page .manz-cart-empty-mobile .button::after { content: none; }
+
+  .manz-cart-page .manz-cart-recommendations--mobile-visible {
+    display: block;
+    padding: 15px 12px 13px;
+    border-radius: 18px;
+    background: linear-gradient(125deg, rgb(241 236 202 / 13%), rgb(193 199 143 / 6%) 55%, rgb(239 233 193 / 11%));
+    -webkit-backdrop-filter: blur(17px) saturate(112%);
+    backdrop-filter: blur(17px) saturate(112%);
+    box-shadow: inset 0 0 0 1px rgb(248 246 213 / 10%), inset 0 -8px 24px rgb(223 222 166 / 3%);
+    color: #faf7eb;
+  }
+
+  .manz-cart-page .manz-cart-recommendations > h2 {
+    margin: 0 0 11px;
+    color: #faf7eb;
+    font-family: 'Manz Bodoni', Georgia, serif;
+    font-size: 25px;
+    font-weight: 400;
+    line-height: 1.05;
+  }
+
+  .manz-cart-page .manz-cart-recommendations__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+
+  .manz-cart-page .manz-cart-recommendation-card {
+    display: grid;
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 74px;
+    grid-template-columns: 56px minmax(0, 1fr);
+    align-items: center;
+    gap: 9px;
+    padding: 8px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgb(255 252 234 / 10%), rgb(220 221 183 / 4%) 58%, rgb(255 250 227 / 7%));
+    box-shadow: inset 0 0 0 1px rgb(248 246 213 / 6%);
+  }
+
+  .manz-cart-page .manz-cart-recommendation-card__image {
+    display: block;
+    width: 56px;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 8px;
+  }
+
+  .manz-cart-page .manz-cart-recommendation-card__image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .manz-cart-page .manz-cart-recommendation-card__details {
+    display: grid;
+    min-width: 0;
+    align-content: center;
+    justify-items: start;
+    gap: 3px;
+  }
+
+  .manz-cart-page .manz-cart-recommendation-card__title {
+    display: block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    color: #faf7eb;
+    font-family: 'Manz Jost', sans-serif;
+    font-size: 12px;
+    line-height: 1.25;
+    text-decoration: none;
+  }
+
+  .manz-cart-page .manz-cart-recommendation-card__price,
+  .manz-cart-page .manz-cart-recommendation-card__price .price,
+  .manz-cart-page .manz-cart-recommendation-card__price .price-item {
+    margin: 0;
+    color: rgb(250 247 235 / 88%);
+    font-family: 'Manz Jost', sans-serif;
+    font-size: 11px;
+    line-height: 1.2;
+  }
+
+  .manz-cart-page .manz-cart-recommendation-card__price .price__sale { display: none; }
+  .manz-cart-page .manz-cart-recommendation-card__form { margin: 1px 0 0; }
+
+  .manz-cart-page .manz-cart-recommendation-card__add {
+    display: inline-flex;
+    min-width: 72px;
+    min-height: 26px;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 3px 8px;
+    border: 1px solid rgb(250 247 235 / 48%);
+    border-radius: 999px;
+    background: rgb(250 247 235 / 8%);
+    color: #faf7eb;
+    font-family: 'Manz Jost', sans-serif;
+    font-size: 10.5px;
+    line-height: 1.1;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .manz-cart-page .manz-cart-recommendation-card__add .loading__spinner { display: none; }
+  .manz-cart-page .manz-cart-recommendation-card__add:disabled { cursor: not-allowed; opacity: .65; }
+
+  .manz-cart-page cart-items.is-empty .title-wrapper-with-link { display: none; }
+
+  .manz-cart-page cart-items:not(.is-empty) .cart__warnings { display: none; }
+
+  .manz-cart-page cart-items:not(.is-empty) .cart__items .js-contents {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 18px;
+    background: linear-gradient(125deg, rgb(241 236 202 / 14%), rgb(193 199 143 / 5.5%) 55%, rgb(239 233 193 / 13%));
+    -webkit-backdrop-filter: blur(18px) saturate(112%);
+    backdrop-filter: blur(18px) saturate(112%);
+    box-shadow: inset 0 0 0 1px rgb(248 246 213 / 12%), inset 0 -8px 24px rgb(223 222 166 / 4%);
+  }
+
+  .manz-cart-page .cart-items,
+  .manz-cart-page .cart-items thead,
+  .manz-cart-page .cart-items tbody { display: block; width: 100%; }
+
+  .manz-cart-page .cart-items thead { display: none; }
+  .manz-cart-page .cart-items tbody .cart-item {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 62px minmax(0, 1fr);
+    grid-template-areas: 'media details' 'media quantity' 'media total';
+    align-items: start;
+    gap: 7px 12px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 13px 0;
+    border: 0;
+    border-bottom: 1px solid rgb(255 250 225 / 15%);
+  }
+
+  .manz-cart-page .cart-items tbody .cart-item:last-child { border-bottom: 0; }
+  .manz-cart-page .cart-items td { min-width: 0; padding: 0; border: 0; }
+  .manz-cart-page .cart-items td.cart-item__media { grid-area: media; width: 62px; }
+  .manz-cart-page .cart-items td.cart-item__details { grid-area: details; width: 100%; max-width: none; }
+  .manz-cart-page .cart-items td.cart-item__quantity { grid-area: quantity; width: 100%; }
+  .manz-cart-page .cart-items td.cart-item__totals.medium-hide { grid-area: total; display: flex; justify-content: flex-start; width: 100%; text-align: left; }
+  .manz-cart-page .cart-items td.cart-item__totals.small-hide { display: none; }
+
+  .manz-cart-page .cart-item__image-container {
+    display: block;
+    width: 62px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: transparent;
+  }
+
+  .manz-cart-page .cart-item__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  .manz-cart-page .cart-item__details,
+  .manz-cart-page .cart-item__details > * {
+    max-width: 100%;
+    color: rgb(250 247 235 / 96%);
+    font-family: 'Manz Jost', sans-serif;
+  }
+
+  .manz-cart-page .cart-item__details > * + * { margin-top: 4px; }
+  .manz-cart-page .cart-item__name { color: #faf7eb; font-size: 15px; line-height: 1.25; overflow-wrap: anywhere; }
+  .manz-cart-page .cart-item .product-option,
+  .manz-cart-page .cart-item .price { color: rgb(250 247 235 / 92%); font-family: 'Manz Jost', sans-serif; font-size: 12px; line-height: 1.25; }
+  .manz-cart-page .cart-item__quantity-wrapper { display: flex; align-items: center; gap: 8px; }
+  .manz-cart-page .cart-item .quantity { width: 120px; min-height: 40px; border: 1px solid rgb(255 250 230 / 30%); border-radius: 12px; background: rgb(15 20 7 / 8%); color: #faf7eb; }
+  .manz-cart-page .cart-item .quantity::after { content: none; }
+  .manz-cart-page .cart-item .quantity__button { width: 32px; color: #faf7eb; }
+  .manz-cart-page .cart-item .quantity__input { width: 38px; color: #faf7eb; font-size: 14px; }
+  .manz-cart-page .cart-item cart-remove-button { margin: 0; }
+  .manz-cart-page .cart-item cart-remove-button .button { min-width: 34px; min-height: 36px; margin: 0; color: rgb(250 247 235 / 88%); background: transparent; box-shadow: none; }
+  .manz-cart-page .cart-item cart-remove-button .button::before,
+  .manz-cart-page .cart-item cart-remove-button .button::after { content: none; }
+  .manz-cart-page .cart-item__totals { color: #faf7eb; white-space: nowrap; }
+  .manz-cart-page .cart-item__price-wrapper > * { color: inherit; }
+
+  .manz-cart-page #MainContent #main-cart-footer { margin-top: 12px; }
+  .manz-cart-page #main-cart-footer.is-empty .cart__footer { display: none; }
+  .manz-cart-page #main-cart-footer .cart__footer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 0; }
+  .manz-cart-page #main-cart-footer .cart__note,
+  .manz-cart-page #main-cart-footer .cart__blocks {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 17px;
+    border: 0;
+    border-radius: 18px;
+    background: linear-gradient(125deg, rgb(241 236 202 / 14%), rgb(193 199 143 / 5.5%) 55%, rgb(239 233 193 / 13%));
+    -webkit-backdrop-filter: blur(18px) saturate(112%);
+    backdrop-filter: blur(18px) saturate(112%);
+    box-shadow: inset 0 0 0 1px rgb(248 246 213 / 12%), inset 0 -8px 24px rgb(223 222 166 / 4%);
+    color: #faf7eb;
+  }
+
+  .manz-cart-page #main-cart-footer .cart__note.field { display: block; min-height: auto; background: transparent; box-shadow: none; }
+  .manz-cart-page #main-cart-footer .cart__note label { display: block; margin: 0 0 9px; color: #faf7eb; font-family: 'Manz Jost', sans-serif; font-size: 14px; line-height: 1.35; }
+  .manz-cart-page #main-cart-footer .cart__note::before,
+  .manz-cart-page #main-cart-footer .cart__note::after { content: none; }
+  .manz-cart-page #main-cart-footer .cart__note textarea { box-sizing: border-box; width: 100%; min-height: 82px; padding: 10px; border: 1px solid rgb(255 250 225 / 25%); border-radius: 11px; background: rgb(10 16 4 / 10%); box-shadow: none; color: #faf7eb; font-family: 'Manz Jost', sans-serif; }
+  .manz-cart-page #main-cart-footer .cart__note textarea:focus-visible { outline: 2px solid rgb(250 247 235 / 65%); outline-offset: -3px; }
+  .manz-cart-page #main-cart-footer .cart__blocks > .js-contents,
+  .manz-cart-page #main-cart-footer .cart__ctas { width: 100%; max-width: none; }
+  .manz-cart-page #main-cart-footer .totals { align-items: baseline; gap: 10px; }
+  .manz-cart-page #main-cart-footer .totals__total,
+  .manz-cart-page #main-cart-footer .totals__total-value { margin: 0; color: #faf7eb; font-family: 'Manz Jost', sans-serif; font-size: 17px; font-weight: 400; }
+  .manz-cart-page #main-cart-footer .totals__total-value { white-space: nowrap; }
+  .manz-cart-page #main-cart-footer .tax-note { display: block; margin: 10px 0 14px; color: rgb(250 247 235 / 88%); font-family: 'Manz Jost', sans-serif; font-size: 12px; line-height: 1.5; text-align: right; }
+
+  .manz-cart-page #MainContent .cart__checkout-button:not(.button--tertiary) {
+    box-sizing: border-box;
+    display: flex;
+    width: 100%;
+    max-width: none;
+    min-height: 50px;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 12px 16px;
+    border: 0;
+    border-radius: 14px;
+    background: linear-gradient(115deg, rgb(142 153 70 / 46%), rgb(67 83 25 / 52%) 50%, rgb(139 151 66 / 48%));
+    box-shadow: inset 0 0 0 1px rgb(247 246 196 / 17%), inset 0 -6px 13px rgb(198 211 94 / 12%);
+    color: #faf7eb;
+    font-family: 'Manz Jost', sans-serif;
+    font-size: 15px;
+    text-align: center;
+  }
+
+  .manz-cart-page #MainContent .cart__checkout-button::before,
+  .manz-cart-page #MainContent .cart__checkout-button::after { content: none; }
+  .manz-cart-page .cart-item__error-text,
+  .manz-cart-page #cart-errors { color: #ffe0d8; }
+}
